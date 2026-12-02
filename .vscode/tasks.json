@@ -436,6 +436,37 @@
       "runOptions": {
         "instanceLimit": 1
       }
+    },
+    {
+      "label": "MatSci: 15 迁移集长度诊断（20 题，1024 token）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_transfer_budget"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "固定任务 14 的全部 20 题和 V2，只将输出上限从 512 改为 1024；校验来源指纹并比较全部输出 token 前缀",
+      "runOptions": {
+        "instanceLimit": 1
+      }
     }
   ]
 }

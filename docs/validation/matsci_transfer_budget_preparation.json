@@ -1,0 +1,29 @@
+{
+  "status": "offline_preflight_passed_not_generated",
+  "source_report": "results/vscode/evaluate_transfer_20261202_171135_659869/comparison/comparison.json",
+  "source_report_sha256": "96e04d8a5ed6559a88de8e094636e971231c542f350279b4ca6db70dd2f3cf03",
+  "protocol": "training/configs/matsci_transfer_budget_v1.json",
+  "protocol_sha256": "5d00f6abc315186987cb02981cd1021d5f196f24c0a8a1b105d86c2e97d91542",
+  "questions": 20,
+  "scored_generations": 40,
+  "source_max_new_tokens": 512,
+  "target_max_new_tokens": 1024,
+  "unchanged": "full cohort, adapter, prompts, scoring, generation settings except budget",
+  "verified": {
+    "tests_passed_unique": 37,
+    "eval_environment_passed": 35,
+    "train_only_tests_passed": 2,
+    "task_14_and_15_preflight": true,
+    "actual_tokenizer_prompt_lengths": 20,
+    "actual_input_token_hashes": 40
+  },
+  "code_sha256": {
+    "training/budget_diagnostic.py": "1bfd8e46d5c37c18334c1cd677d3b846548ed44ba0666ffe15c8eeaa30ebeb0f",
+    "training/validation_eval.py": "0164af8912752975c1a9823c0c15aeff9c34c9c7906fd6d083ed212c6d17d1ce",
+    "scripts/vscode_tasks.py": "658e777e2abc48fd06c97508913ae4809bf5afbe76a43070b5a49a0367278eee",
+    "training/validation_metrics.py": "1f2b8abf2b1c5b5c3bc8089a5cbee99d4fd36025b6e0a66a5a6ce8b78bdb3069",
+    "training/generation.py": "13e0629911a66f48e5f6719c3bac4514bf2b0e210e4769d6a18c30bfe419d258",
+    "training/benchmark_cohort.py": "0780e9192a0e8799de774d7401c6b7867020ce63c7079c20daee019429e87807"
+  },
+  "execution": "Run VS Code task 15; 1024-token GPU generation has not been started."
+}

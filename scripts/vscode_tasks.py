@@ -39,17 +39,22 @@ def commands(action, output):
                        "--data-dir", experiment["data_dir"], "--dry-run"),
                 module(TRAIN, "training.train", "--config", experiment["model_config"],
                        "--data-dir", experiment["data_dir"], "--output", output)]
-    if action == "evaluate_transfer":
-        path = ROOT / "training/configs/matsci_transfer_v1.json"
+    if action in ("evaluate_transfer", "evaluate_transfer_budget"):
+        name = "matsci_transfer_budget_v1.json" if action == "evaluate_transfer_budget" else "matsci_transfer_v1.json"
+        path = ROOT / "training/configs" / name
         protocol = json.loads(path.read_text(encoding="utf-8"))
         run = (ROOT / protocol["training_run"]).resolve()
         if not run.is_relative_to((ROOT / "results/training").resolve()):
             raise ValueError("Frozen V2 training run must be inside results/training.")
         if hashlib.sha256((run / "run.json").read_bytes()).hexdigest() != protocol["training_run_manifest_sha256"]:
             raise ValueError("Frozen V2 training manifest changed.")
-        return [module(TRAIN, "training.validation_eval", "--run", run, "--data-dir", protocol["data_dir"],
-                       "--benchmark-cohort", path, "--max-new-tokens", protocol["max_new_tokens"],
-                       "--output", output / "comparison")]
+        arguments = ["--run", run, "--data-dir", protocol["data_dir"], "--benchmark-cohort", path,
+                     "--max-new-tokens", protocol["max_new_tokens"], "--output", output / "comparison"]
+        if action == "evaluate_transfer_budget":
+            arguments += ["--budget-source", ROOT / protocol["budget_diagnostic"]["source_report"]]
+            return [module(EVAL, "training.validation_eval", *arguments, "--dry-run"),
+                    module(TRAIN, "training.validation_eval", *arguments)]
+        return [module(TRAIN, "training.validation_eval", *arguments)]
     # Use only the latest attempt of the same kind, not an older successful run.
     kind = "train_worked" if action == "evaluate_worked" else ("trial" if action == "load" else "full")
     pointer = RESULTS / f"latest_{kind}.json"
@@ -138,7 +143,7 @@ def review():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "review", "tiny", "trial", "load", "full", "load_full", "evaluate", "evaluate_budget", "evaluate_fixed", "train_worked", "evaluate_worked", "evaluate_transfer"])
+    parser.add_argument("action", choices=["check", "review", "tiny", "trial", "load", "full", "load_full", "evaluate", "evaluate_budget", "evaluate_fixed", "train_worked", "evaluate_worked", "evaluate_transfer", "evaluate_transfer_budget"])
     parser.add_argument("--preview", action="store_true", help="Print command plan without executing or writing.")
     args = parser.parse_args()
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")

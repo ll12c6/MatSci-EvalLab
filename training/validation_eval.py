@@ -11,7 +11,7 @@ from .data import dump_json, sha256
 from .train import load_base, preflight
 from .validation_metrics import build_report, evaluate_pairs
 from .generation import PROTOCOL, DESCRIPTION, greedy_arguments, repeatability_probe
-from .budget_diagnostic import select_rows, cohort_hash, load_source, budget_report
+from .budget_diagnostic import select_rows, cohort_hash, load_source, load_benchmark_source, budget_report
 
 
 def verify_inputs(run, data_dir):
@@ -50,12 +50,14 @@ def main():
     manifest, rows = verify_inputs(args.run, args.data_dir)
     benchmark = None
     if args.benchmark_cohort:
-        if args.per_family is not None or args.budget_source is not None:
-            parser.error("Frozen benchmark pilot cannot be mixed with synthetic subset/budget options.")
+        if args.per_family is not None:
+            parser.error("Frozen benchmark pilot cannot be mixed with synthetic subsets.")
         from .benchmark_cohort import load_cohort
         benchmark, rows = load_cohort(args.benchmark_cohort, args.run)
         if args.max_new_tokens != benchmark["max_new_tokens"]:
             parser.error("Use the frozen pilot output budget.")
+        if bool(args.budget_source) != bool(benchmark.get("budget_diagnostic")):
+            parser.error("Benchmark budget changes require a pinned diagnostic protocol and source.")
     else:
         rows = select_rows(rows, args.per_family)
     selected_hash = cohort_hash(rows)
@@ -66,11 +68,16 @@ def main():
             "model_id": manifest["config"]["model_id"],
             "model_revision": manifest["resolved_model_revision"],
             "validation_sha256": manifest["data_sha256"]["validation.jsonl"],
+            "adapter_files": manifest["adapter_files"],
             "precision": "NF4 weights + BF16 base computation",
             "generation": DESCRIPTION,
             "generation_protocol": PROTOCOL,
         }
-        source_report, source_rows = load_source(args.budget_source, expected, rows, args.max_new_tokens)
+        if benchmark:
+            source_report, source_rows = load_benchmark_source(
+                args.budget_source, expected, rows, args.max_new_tokens, benchmark)
+        else:
+            source_report, source_rows = load_source(args.budget_source, expected, rows, args.max_new_tokens)
     if args.dry_run:
         print(json.dumps({"status": "paired_eval_preflight_passed", "questions": len(rows),
                           "scope": benchmark["scope"] if benchmark else "synthetic validation",
@@ -137,6 +144,10 @@ def main():
         provenance["packages"] = {p: importlib.metadata.version(p) for p in
                                   ("torch", "transformers", "peft", "bitsandbytes")}
         provenance["gpu"] = torch.cuda.get_device_name(0)
+        if benchmark and source_report is not None:
+            source = source_report["provenance"]
+            if provenance["packages"] != source["packages"] or provenance["gpu"] != source["gpu"]:
+                raise ValueError("Benchmark budget diagnostic requires the same software versions and GPU.")
         dump_json(args.output / "manifest.json", provenance)
 
         def generate(messages, mode, options=None):
@@ -194,6 +205,9 @@ def main():
         if source_rows is not None:
             report["budget_comparison"] = budget_report(
                 source_rows, results, cohort, source_report["provenance"]["max_new_tokens"], args.max_new_tokens)
+            report["limitations"].append("Post-pilot budget diagnostic on already inspected questions; not a new held-out test.")
+            if not report["budget_comparison"]["token_prefix_check"]["passed"]:
+                report["limitations"].append("Output prefixes changed or were unavailable; do not attribute score changes solely to output budget.")
         failed = any(row.get("error") for row in results)
         provenance["status"] = "completed_with_errors" if failed else "completed"
         provenance["responses_sha256"] = sha256(args.output / "responses.jsonl")
@@ -208,6 +222,10 @@ def main():
                 print(f"Matched {len(rows)} questions, {mode}: "
                       f"{source_report['provenance']['max_new_tokens']} tokens {stats['before']['correct']}/{len(rows)} -> "
                       f"{args.max_new_tokens} tokens {stats['after']['correct']}/{len(rows)}")
+        if "budget_comparison" in report:
+            prefix = report["budget_comparison"]["token_prefix_check"]
+            matched = sum(v["matched"] for v in prefix["by_mode"].values())
+            print(f"Budget token-prefix check: {matched}/{len(results)} matched; passed={prefix['passed']}")
         print(f"Report: {args.output / 'comparison.json'}")
         if failed:
             raise SystemExit("Generation failures were retained in the report; inspect responses.jsonl.")

@@ -25,7 +25,7 @@
 
 V2 在相同 160 道训练题上增加中间解答步骤，保持训练超参数不变。相对 V1，正确率提高 **10 个百分点**：8 题由错变对、4 题由对变错；两次评测的 40 条基础模型输出完全一致。提升集中在弹性应变能题族，配对 bootstrap 的 95% 区间为 **[-7.5, +25.0] 个百分点**，暂不能据此声称广泛、稳定的能力提升。V2 的目标答案更长，该对照也不等同于固定监督 token 预算的实验。
 
-实验详情见 [实验日志](docs/EXPERIMENT_LOG_ZH.md) 和 [可核对的结果摘要](docs/validation/worked_v2_results_summary.json)。固定 MatSciBench 子集的迁移验证已准备，尚未产生实测成绩；后续路线见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
+实验详情见 [实验日志](docs/EXPERIMENT_LOG_ZH.md) 和 [可核对的结果摘要](docs/validation/worked_v2_results_summary.json)。固定 20 道 MatSciBench 单数值纯文本题的迁移试验已完成：基础模型与 V2 均为 **4/20（20%）**，答对的是相同 4 题，尚未观察到正确率迁移收益；提取率为 35% / 45%，截断为 13 / 11。详见 [迁移结果摘要](docs/validation/matsci_transfer_results_summary.json)。下一步通过 VS Code 任务 15，在相同 20 题上把输出上限从 512 提高到 1024 tokens，检查长度限制的影响；不重新训练。该子集与评分口径不能代表全量 MatSciBench 成绩。后续路线见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
 
 ## 在 VS Code 中运行
 
