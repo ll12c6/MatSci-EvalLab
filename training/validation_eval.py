@@ -54,6 +54,9 @@ def main():
             parser.error("Frozen benchmark pilot cannot be mixed with synthetic subsets.")
         from .benchmark_cohort import load_cohort
         benchmark, rows = load_cohort(args.benchmark_cohort, args.run)
+        if benchmark.get("confirmation"):
+            from .confirmation_cohort import validate_confirmation
+            validate_confirmation(benchmark)
         if args.max_new_tokens != benchmark["max_new_tokens"]:
             parser.error("Use the frozen pilot output budget.")
         if bool(args.budget_source) != bool(benchmark.get("budget_diagnostic")):
@@ -113,6 +116,8 @@ def main():
         provenance["evaluation_dataset_sha256"] = benchmark["parquet_sha256"]
         provenance["prompt_policy"] = "question + required unit + fixed system message; answer/solution excluded"
         provenance["code_sha256"]["benchmark_cohort.py"] = sha256(Path(__file__).with_name("benchmark_cohort.py"))
+        if benchmark.get("confirmation"):
+            provenance["code_sha256"]["confirmation_cohort.py"] = sha256(Path(__file__).with_name("confirmation_cohort.py"))
     dump_json(args.output / "manifest.json", provenance)
     try:
         import torch
@@ -200,7 +205,7 @@ def main():
             report["by_category"] = report.pop("by_family")
             report["limitations"] = [benchmark["limitation"],
                 "Strict scalar grading differs from the upstream benchmark grader; do not compare to paper scores.",
-                "One filtered 20-question pilot and one training seed; uncertainty and category coverage are limited.",
+                f"One filtered {len(rows)}-question cohort and one training seed; uncertainty and category coverage are limited.",
                 "Serial latency is not a controlled throughput benchmark."]
         if source_rows is not None:
             report["budget_comparison"] = budget_report(

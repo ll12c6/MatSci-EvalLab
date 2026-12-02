@@ -467,6 +467,37 @@
       "runOptions": {
         "instanceLimit": 1
       }
+    },
+    {
+      "label": "MatSci: 16 独立迁移复核（60 题，1024 token）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_confirmation"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "固定 V2 和 1024-token 上限，使用预先冻结且排除历史本地评测的 60 题；共 120 次计分生成，不重新训练",
+      "runOptions": {
+        "instanceLimit": 1
+      }
     }
   ]
 }

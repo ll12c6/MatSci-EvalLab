@@ -39,8 +39,10 @@ def commands(action, output):
                        "--data-dir", experiment["data_dir"], "--dry-run"),
                 module(TRAIN, "training.train", "--config", experiment["model_config"],
                        "--data-dir", experiment["data_dir"], "--output", output)]
-    if action in ("evaluate_transfer", "evaluate_transfer_budget"):
-        name = "matsci_transfer_budget_v1.json" if action == "evaluate_transfer_budget" else "matsci_transfer_v1.json"
+    if action in ("evaluate_transfer", "evaluate_transfer_budget", "evaluate_confirmation"):
+        name = {"evaluate_transfer": "matsci_transfer_v1.json",
+                "evaluate_transfer_budget": "matsci_transfer_budget_v1.json",
+                "evaluate_confirmation": "matsci_confirmation_v1.json"}[action]
         path = ROOT / "training/configs" / name
         protocol = json.loads(path.read_text(encoding="utf-8"))
         run = (ROOT / protocol["training_run"]).resolve()
@@ -52,6 +54,7 @@ def commands(action, output):
                      "--max-new-tokens", protocol["max_new_tokens"], "--output", output / "comparison"]
         if action == "evaluate_transfer_budget":
             arguments += ["--budget-source", ROOT / protocol["budget_diagnostic"]["source_report"]]
+        if action in ("evaluate_transfer_budget", "evaluate_confirmation"):
             return [module(EVAL, "training.validation_eval", *arguments, "--dry-run"),
                     module(TRAIN, "training.validation_eval", *arguments)]
         return [module(TRAIN, "training.validation_eval", *arguments)]
@@ -143,7 +146,7 @@ def review():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "review", "tiny", "trial", "load", "full", "load_full", "evaluate", "evaluate_budget", "evaluate_fixed", "train_worked", "evaluate_worked", "evaluate_transfer", "evaluate_transfer_budget"])
+    parser.add_argument("action", choices=["check", "review", "tiny", "trial", "load", "full", "load_full", "evaluate", "evaluate_budget", "evaluate_fixed", "train_worked", "evaluate_worked", "evaluate_transfer", "evaluate_transfer_budget", "evaluate_confirmation"])
     parser.add_argument("--preview", action="store_true", help="Print command plan without executing or writing.")
     args = parser.parse_args()
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
