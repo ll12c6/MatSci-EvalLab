@@ -1,0 +1,45 @@
+{
+  "status": "confirmation_frozen_offline_checks_passed_not_generated",
+  "protocol": "training/configs/matsci_confirmation_v1.json",
+  "protocol_sha256": "24bb6f8e4bb2867c84fde61275c3952c1ff4db32b66650cc7d10324f40207bea",
+  "questions": 60,
+  "scored_generations": 120,
+  "max_new_tokens": 1024,
+  "excluded_prior_questions": 30,
+  "overlap_with_prior_questions": 0,
+  "selection_counts": {
+    "total": 1340,
+    "not_text_single_scalar": 760,
+    "previously_evaluated": 30,
+    "prompt_too_long": 21,
+    "eligible": 529
+  },
+  "category_counts": {
+    "Materials: Semiconductors": 5,
+    "Properties: Optical": 2,
+    "Materials: Metals": 31,
+    "Fundamental: Atomic Bonding": 1,
+    "Materials: Glasses": 2,
+    "Structures: Composites": 4,
+    "Materials: Polymers": 7,
+    "Materials: Hybrids": 1,
+    "Materials: Ceramics": 5,
+    "Properties: Thermal": 1,
+    "Properties: Mechanical": 1
+  },
+  "max_prompt_tokens": 767,
+  "verified": {
+    "tests_passed_unique": 41,
+    "eval_environment_passed": 39,
+    "train_only_tests_passed": 2,
+    "task_preview": true,
+    "eval_and_train_environment_preflight": true
+  },
+  "code_sha256": {
+    "training/confirmation_cohort.py": "60e78e6db112b6775b8d3704088d9baa57841e3e2151bbd4192e40de7a13a975",
+    "training/benchmark_cohort.py": "0780e9192a0e8799de774d7401c6b7867020ce63c7079c20daee019429e87807",
+    "training/validation_eval.py": "949e457e39d8edd6557d8137bc539b9fe21f320e07bb7eff252a005f5d7eb731",
+    "scripts/vscode_tasks.py": "319583bdbcacd43c32e5fa34ea7172a9be506a7e75ca8a83b93b9a9b5e0f1f5f"
+  },
+  "execution": "Run VS Code task 16; new model generation has not been started."
+}

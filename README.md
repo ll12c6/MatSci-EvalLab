@@ -25,7 +25,18 @@
 
 V2 在相同 160 道训练题上增加中间解答步骤，保持训练超参数不变。相对 V1，正确率提高 **10 个百分点**：8 题由错变对、4 题由对变错；两次评测的 40 条基础模型输出完全一致。提升集中在弹性应变能题族，配对 bootstrap 的 95% 区间为 **[-7.5, +25.0] 个百分点**，暂不能据此声称广泛、稳定的能力提升。V2 的目标答案更长，该对照也不等同于固定监督 token 预算的实验。
 
-实验详情见 [实验日志](docs/EXPERIMENT_LOG_ZH.md) 和 [可核对的结果摘要](docs/validation/worked_v2_results_summary.json)。固定 20 道 MatSciBench 单数值纯文本题的迁移试验已完成：基础模型与 V2 均为 **4/20（20%）**，答对的是相同 4 题，尚未观察到正确率迁移收益；提取率为 35% / 45%，截断为 13 / 11。详见 [迁移结果摘要](docs/validation/matsci_transfer_results_summary.json)。下一步通过 VS Code 任务 15，在相同 20 题上把输出上限从 512 提高到 1024 tokens，检查长度限制的影响；不重新训练。该子集与评分口径不能代表全量 MatSciBench 成绩。后续路线见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
+实验详情见 [实验日志](docs/EXPERIMENT_LOG_ZH.md) 和 [合成开发集结果](docs/validation/worked_v2_results_summary.json)。
+
+在另行固定的 **20 道 MatSciBench 单数值纯文本题**上完成了迁移与长度诊断：
+
+| 输出上限 | 基础模型 | V2 | 基础/V2 截断 |
+| --- | ---: | ---: | ---: |
+| 512 tokens | 4/20（20%） | 4/20（20%） | 13 / 11 |
+| 1024 tokens | 6/20（30%） | 8/20（40%） | 9 / 5 |
+
+512 → 1024 的全部 40 条输出前缀匹配。同为 1024-token 预算时，V2 新增答对 2 题、无回退；配对 bootstrap 95% 区间为 [0, +25] 个百分点。一个收益案例是终答保留了科学计数法指数，另一个是完成单位换算并给出终答。V2 自身的 20% → 40% 包含长度预算变化，不能全部归因为微调；小样本结果也不能作为全量成绩或稳定泛化提升。
+
+证据见 [512-token 结果](docs/validation/matsci_transfer_results_summary.json) 和 [1024-token 结果及前缀审计](docs/validation/matsci_transfer_budget_results_summary.json)。下一步已冻结 **60 道此前未用于本地评测的题**，通过 VS Code 任务 16 固定 V2 与 1024-token 预算做独立复核，尚未生成成绩。后续路线见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
 
 ## 在 VS Code 中运行
 
