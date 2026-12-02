@@ -1,0 +1,1772 @@
+{
+  "scope": "MatSciBench 60-question local confirmation; text-only single-scalar; fixed 1024-token budget; NOT full benchmark or paper-comparable score",
+  "grading": {
+    "relative_tolerance": 0.01,
+    "absolute_tolerance": 0,
+    "answer_policy": "last boxed scalar only; no reference-dependent extraction"
+  },
+  "overall": {
+    "base": {
+      "questions": 60,
+      "correct": 21,
+      "accuracy": 0.35,
+      "answer_extraction_rate": 0.6666666666666666,
+      "format_valid_rate": 0.55,
+      "length_truncations": 24,
+      "generation_failures": 0,
+      "generated_tokens": 45255,
+      "generation_seconds": 3247.1881594001898
+    },
+    "adapter": {
+      "questions": 60,
+      "correct": 26,
+      "accuracy": 0.43333333333333335,
+      "answer_extraction_rate": 0.7666666666666667,
+      "format_valid_rate": 0.7666666666666667,
+      "length_truncations": 14,
+      "generation_failures": 0,
+      "generated_tokens": 34594,
+      "generation_seconds": 4504.676833699981
+    }
+  },
+  "paired_comparison": {
+    "questions": 60,
+    "baseline_accuracy": 0.35,
+    "candidate_accuracy": 0.43333333333333335,
+    "accuracy_delta": 0.08333333333333333,
+    "missing_reference": 0,
+    "gradable_questions": 60,
+    "gradable_accuracy_delta": 0.08333333333333333,
+    "paired_bootstrap_95pct_ci": [
+      0.0,
+      0.16666666666666666
+    ],
+    "candidate_only_correct": 6,
+    "baseline_only_correct": 1,
+    "candidate_only_correct_qids": [
+      "Fundamentals_of_Materials_Instructors_Example 8.18",
+      "Introduction_to_Materials_Science_for_Engineers_Shackelford_12.41",
+      "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.18",
+      "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 19.3",
+      "The_Science_And_Engineering_of_Materials_Askeland_Example 3-5",
+      "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-29"
+    ],
+    "baseline_only_correct_qids": [
+      "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 8.5"
+    ],
+    "bootstrap_samples": 2000,
+    "seed": 42,
+    "by_question_type": {
+      "NUM": {
+        "questions": 60,
+        "baseline_accuracy": 0.35,
+        "candidate_accuracy": 0.43333333333333335,
+        "accuracy_delta": 0.08333333333333333
+      }
+    },
+    "by_difficulty_level": {
+      "unknown": {
+        "questions": 60,
+        "baseline_accuracy": 0.35,
+        "candidate_accuracy": 0.43333333333333335,
+        "accuracy_delta": 0.08333333333333333
+      }
+    },
+    "by_primary_category": {
+      "Fundamental: Atomic Bonding": {
+        "questions": 1,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": 0.0
+      },
+      "Materials: Ceramics": {
+        "questions": 5,
+        "baseline_accuracy": 0.2,
+        "candidate_accuracy": 0.4,
+        "accuracy_delta": 0.2
+      },
+      "Materials: Glasses": {
+        "questions": 2,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": 0.0
+      },
+      "Materials: Hybrids": {
+        "questions": 1,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 1.0,
+        "accuracy_delta": 1.0
+      },
+      "Materials: Metals": {
+        "questions": 31,
+        "baseline_accuracy": 0.3870967741935484,
+        "candidate_accuracy": 0.45161290322580644,
+        "accuracy_delta": 0.06451612903225806
+      },
+      "Materials: Polymers": {
+        "questions": 7,
+        "baseline_accuracy": 0.42857142857142855,
+        "candidate_accuracy": 0.42857142857142855,
+        "accuracy_delta": 0.0
+      },
+      "Materials: Semiconductors": {
+        "questions": 5,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": 0.0
+      },
+      "Properties: Mechanical": {
+        "questions": 1,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 1.0,
+        "accuracy_delta": 1.0
+      },
+      "Properties: Optical": {
+        "questions": 2,
+        "baseline_accuracy": 1.0,
+        "candidate_accuracy": 0.5,
+        "accuracy_delta": -0.5
+      },
+      "Properties: Thermal": {
+        "questions": 1,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": 0.0
+      },
+      "Structures: Composites": {
+        "questions": 4,
+        "baseline_accuracy": 0.75,
+        "candidate_accuracy": 1.0,
+        "accuracy_delta": 0.25
+      }
+    }
+  },
+  "by_category": {
+    "Fundamental: Atomic Bonding": {
+      "base": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 116,
+        "generation_seconds": 7.593404600047506
+      },
+      "adapter": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 127,
+        "generation_seconds": 15.79434860002948
+      }
+    },
+    "Materials: Ceramics": {
+      "base": {
+        "questions": 5,
+        "correct": 1,
+        "accuracy": 0.2,
+        "answer_extraction_rate": 0.8,
+        "format_valid_rate": 0.4,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 3433,
+        "generation_seconds": 231.7634137000423
+      },
+      "adapter": {
+        "questions": 5,
+        "correct": 2,
+        "accuracy": 0.4,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 2488,
+        "generation_seconds": 307.61956989998
+      }
+    },
+    "Materials: Glasses": {
+      "base": {
+        "questions": 2,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 2,
+        "generation_failures": 0,
+        "generated_tokens": 2048,
+        "generation_seconds": 150.29845280002337
+      },
+      "adapter": {
+        "questions": 2,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 2,
+        "generation_failures": 0,
+        "generated_tokens": 2048,
+        "generation_seconds": 274.45026309997775
+      }
+    },
+    "Materials: Hybrids": {
+      "base": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 384,
+        "generation_seconds": 25.63389769999776
+      },
+      "adapter": {
+        "questions": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 406,
+        "generation_seconds": 54.20585420000134
+      }
+    },
+    "Materials: Metals": {
+      "base": {
+        "questions": 31,
+        "correct": 12,
+        "accuracy": 0.3870967741935484,
+        "answer_extraction_rate": 0.6774193548387096,
+        "format_valid_rate": 0.5806451612903226,
+        "length_truncations": 13,
+        "generation_failures": 0,
+        "generated_tokens": 24801,
+        "generation_seconds": 1801.9228315000073
+      },
+      "adapter": {
+        "questions": 31,
+        "correct": 14,
+        "accuracy": 0.45161290322580644,
+        "answer_extraction_rate": 0.7419354838709677,
+        "format_valid_rate": 0.7419354838709677,
+        "length_truncations": 8,
+        "generation_failures": 0,
+        "generated_tokens": 19381,
+        "generation_seconds": 2532.9437516001053
+      }
+    },
+    "Materials: Polymers": {
+      "base": {
+        "questions": 7,
+        "correct": 3,
+        "accuracy": 0.42857142857142855,
+        "answer_extraction_rate": 0.7142857142857143,
+        "format_valid_rate": 0.5714285714285714,
+        "length_truncations": 2,
+        "generation_failures": 0,
+        "generated_tokens": 4313,
+        "generation_seconds": 310.46681230003014
+      },
+      "adapter": {
+        "questions": 7,
+        "correct": 3,
+        "accuracy": 0.42857142857142855,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 2198,
+        "generation_seconds": 274.07355569989886
+      }
+    },
+    "Materials: Semiconductors": {
+      "base": {
+        "questions": 5,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.4,
+        "format_valid_rate": 0.2,
+        "length_truncations": 3,
+        "generation_failures": 0,
+        "generated_tokens": 4885,
+        "generation_seconds": 335.30950640002266
+      },
+      "adapter": {
+        "questions": 5,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.4,
+        "format_valid_rate": 0.4,
+        "length_truncations": 3,
+        "generation_failures": 0,
+        "generated_tokens": 4013,
+        "generation_seconds": 543.0925658000633
+      }
+    },
+    "Properties: Mechanical": {
+      "base": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 1024,
+        "generation_seconds": 77.52606780000497
+      },
+      "adapter": {
+        "questions": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 664,
+        "generation_seconds": 85.89767560001928
+      }
+    },
+    "Properties: Optical": {
+      "base": {
+        "questions": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 518,
+        "generation_seconds": 37.27099560003262
+      },
+      "adapter": {
+        "questions": 2,
+        "correct": 1,
+        "accuracy": 0.5,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 535,
+        "generation_seconds": 65.95311290002428
+      }
+    },
+    "Properties: Thermal": {
+      "base": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 1024,
+        "generation_seconds": 75.41594509995775
+      },
+      "adapter": {
+        "questions": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 1024,
+        "generation_seconds": 143.21581969998078
+      }
+    },
+    "Structures: Composites": {
+      "base": {
+        "questions": 4,
+        "correct": 3,
+        "accuracy": 0.75,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 2709,
+        "generation_seconds": 193.9868319000234
+      },
+      "adapter": {
+        "questions": 4,
+        "correct": 4,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 1710,
+        "generation_seconds": 207.43031659990083
+      }
+    }
+  },
+  "limitations": [
+    "One fixed local confirmation cohort and one training seed; filtered scalar/text coverage, category imbalance and unknown pretraining exposure limit generalization.",
+    "Strict scalar grading differs from the upstream benchmark grader; do not compare to paper scores.",
+    "One filtered 60-question cohort and one training seed; uncertainty and category coverage are limited.",
+    "Serial latency is not a controlled throughput benchmark.",
+    "Paired bootstrap 95% interval [0, 16.67] percentage points includes zero; six gains and one regression do not establish stable broad improvement.",
+    "Final-answer correctness does not certify all intermediate steps; observed reasoning mistakes in some correct-scoring outputs are retained.",
+    "Truncation and correctness overlap: two base outputs hit the cap after producing a correct boxed answer; their original scores are retained."
+  ],
+  "review_date": "2026-12-03",
+  "source_report": "results/vscode/evaluate_confirmation_20261202_220611_010239/comparison/comparison.json",
+  "source_report_sha256": "160639d495bfd803e719eed1fa13ab931e91df2a940eeda8a358834cb142895f",
+  "source_manifest_sha256": "a9f21fbbf05f7334df1bb8ee1fdd229351fdfbd720e0314bf7d9695462f503a6",
+  "responses_sha256": "354a90c28272760cc2a769b4cab4fb41a9fdea4fe9b8523a3cc13c54f230981e",
+  "protocol": "training/configs/matsci_confirmation_v1.json",
+  "protocol_sha256": "24bb6f8e4bb2867c84fde61275c3952c1ff4db32b66650cc7d10324f40207bea",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter_sha256": "d1509c50c0c3823bd59db897dc8a74e35af494e7d9ca8cbb9c64b55dd604fedb",
+  "failure_buckets": {
+    "base": {
+      "truncated_without_answer": 20,
+      "extracted_wrong": 19,
+      "correct": 21
+    },
+    "adapter": {
+      "truncated_without_answer": 14,
+      "extracted_wrong": 20,
+      "correct": 26
+    }
+  },
+  "truncation_overlap": {
+    "base": {
+      "total": 24,
+      "answer_extracted": 4,
+      "correct": 2
+    },
+    "adapter": {
+      "total": 14,
+      "answer_extracted": 0,
+      "correct": 0
+    }
+  },
+  "per_question": [
+    {
+      "qid": "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 3.5",
+      "base": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "5.22",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "5.22",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 5.8",
+      "base": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.02,
+        "correct_answer": "0.000282",
+        "finish_reason": "stop",
+        "generated_tokens": 1009
+      },
+      "adapter": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0,
+        "correct_answer": "0.000282",
+        "finish_reason": "stop",
+        "generated_tokens": 412
+      }
+    },
+    {
+      "qid": "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 8.5",
+      "base": {
+        "family": "Properties: Optical",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 79.9,
+        "correct_answer": "80.5",
+        "finish_reason": "stop",
+        "generated_tokens": 205
+      },
+      "adapter": {
+        "family": "Properties: Optical",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 77.5,
+        "correct_answer": "80.5",
+        "finish_reason": "stop",
+        "generated_tokens": 227
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Ceramics_Barsoum_Example 15.2",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 5.9,
+        "correct_answer": "5.92",
+        "finish_reason": "stop",
+        "generated_tokens": 591
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 5.916,
+        "correct_answer": "5.92",
+        "finish_reason": "stop",
+        "generated_tokens": 538
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Ceramics_Barsoum_Example 2.1",
+      "base": {
+        "family": "Fundamental: Atomic Bonding",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 13.6,
+        "correct_answer": "-13.6",
+        "finish_reason": "stop",
+        "generated_tokens": 116
+      },
+      "adapter": {
+        "family": "Fundamental: Atomic Bonding",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 13.6,
+        "correct_answer": "-13.6",
+        "finish_reason": "stop",
+        "generated_tokens": 127
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Ceramics_Barsoum_Example 9.2",
+      "base": {
+        "family": "Materials: Glasses",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.526",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Glasses",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.526",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 12.33",
+      "base": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "94.4",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "94.4",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 17.8",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.5000000000000002e-05,
+        "correct_answer": "1.5e-05",
+        "finish_reason": "stop",
+        "generated_tokens": 309
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.5e-05,
+        "correct_answer": "1.5e-05",
+        "finish_reason": "stop",
+        "generated_tokens": 208
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 19.27",
+      "base": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.787,
+        "correct_answer": "1.78",
+        "finish_reason": "stop",
+        "generated_tokens": 384
+      },
+      "adapter": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.788,
+        "correct_answer": "1.78",
+        "finish_reason": "stop",
+        "generated_tokens": 312
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 19.7",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 128400000.0,
+        "correct_answer": "128000000.0",
+        "finish_reason": "stop",
+        "generated_tokens": 805
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 128350000.0,
+        "correct_answer": "128000000.0",
+        "finish_reason": "stop",
+        "generated_tokens": 403
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 3.94",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 56.9,
+        "correct_answer": "56.84",
+        "finish_reason": "stop",
+        "generated_tokens": 543
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 56.9,
+        "correct_answer": "56.84",
+        "finish_reason": "stop",
+        "generated_tokens": 386
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 5.38",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 5.84e+19,
+        "correct_answer": "1.73e+22",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "1.73e+22",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 5.44",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 15.9,
+        "correct_answer": "15.9",
+        "finish_reason": "stop",
+        "generated_tokens": 986
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 15.92,
+        "correct_answer": "15.9",
+        "finish_reason": "stop",
+        "generated_tokens": 612
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 5.64",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.6e+21,
+        "correct_answer": "1.49e+24",
+        "finish_reason": "stop",
+        "generated_tokens": 742
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.37e+21,
+        "correct_answer": "1.49e+24",
+        "finish_reason": "stop",
+        "generated_tokens": 688
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 7.57",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "286.5",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "286.5",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 7.82",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 3.14,
+        "correct_answer": "6.3",
+        "finish_reason": "stop",
+        "generated_tokens": 569
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 4.43,
+        "correct_answer": "6.3",
+        "finish_reason": "stop",
+        "generated_tokens": 479
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 8.18",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "4.18",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 4.18,
+        "correct_answer": "4.18",
+        "finish_reason": "stop",
+        "generated_tokens": 781
+      }
+    },
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 8.51",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 100.0,
+        "correct_answer": "112.5",
+        "finish_reason": "stop",
+        "generated_tokens": 542
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 100.0,
+        "correct_answer": "112.5",
+        "finish_reason": "stop",
+        "generated_tokens": 406
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_12.41",
+      "base": {
+        "family": "Materials: Hybrids",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 95.9,
+        "correct_answer": "9.58",
+        "finish_reason": "stop",
+        "generated_tokens": 384
+      },
+      "adapter": {
+        "family": "Materials: Hybrids",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 9.59,
+        "correct_answer": "9.58",
+        "finish_reason": "stop",
+        "generated_tokens": 406
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_13.27",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1987.0,
+        "correct_answer": "2210.0",
+        "finish_reason": "stop",
+        "generated_tokens": 1022
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "2210.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_13.33",
+      "base": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.195,
+        "correct_answer": "0.00012",
+        "finish_reason": "stop",
+        "generated_tokens": 625
+      },
+      "adapter": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0001215,
+        "correct_answer": "0.00012",
+        "finish_reason": "stop",
+        "generated_tokens": 304
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_13.79",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.0,
+        "correct_answer": "2.76",
+        "finish_reason": "stop",
+        "generated_tokens": 500
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.001,
+        "correct_answer": "2.76",
+        "finish_reason": "stop",
+        "generated_tokens": 114
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_14.19",
+      "base": {
+        "family": "Properties: Optical",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 4.87,
+        "correct_answer": "4.87",
+        "finish_reason": "stop",
+        "generated_tokens": 313
+      },
+      "adapter": {
+        "family": "Properties: Optical",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 4.8667,
+        "correct_answer": "4.87",
+        "finish_reason": "stop",
+        "generated_tokens": 308
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_14.27",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.0,
+        "correct_answer": "0.99995",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.0,
+        "correct_answer": "0.99995",
+        "finish_reason": "stop",
+        "generated_tokens": 908
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_14.57",
+      "base": {
+        "family": "Materials: Ceramics",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 2.4,
+        "correct_answer": "2.4",
+        "finish_reason": "stop",
+        "generated_tokens": 220
+      },
+      "adapter": {
+        "family": "Materials: Ceramics",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 2.4,
+        "correct_answer": "2.4",
+        "finish_reason": "stop",
+        "generated_tokens": 193
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_2.25",
+      "base": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.48,
+        "correct_answer": "2.21e-08",
+        "finish_reason": "stop",
+        "generated_tokens": 871
+      },
+      "adapter": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.47648e-08,
+        "correct_answer": "2.21e-08",
+        "finish_reason": "stop",
+        "generated_tokens": 592
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_2.27",
+      "base": {
+        "family": "Properties: Thermal",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "1.645",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Properties: Thermal",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "1.645",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_2.35",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 60068.0,
+        "correct_answer": "60068.0",
+        "finish_reason": "stop",
+        "generated_tokens": 563
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 60068.4,
+        "correct_answer": "60068.0",
+        "finish_reason": "stop",
+        "generated_tokens": 279
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_6.17",
+      "base": {
+        "family": "Materials: Glasses",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "4.69",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Glasses",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "4.69",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 12.2",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 15013.0,
+        "correct_answer": "15010.0",
+        "finish_reason": "stop",
+        "generated_tokens": 325
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 15013.0,
+        "correct_answer": "15010.0",
+        "finish_reason": "stop",
+        "generated_tokens": 224
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 13.18",
+      "base": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "107.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "107.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 2.11",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "126.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 7.7,
+        "correct_answer": "126.0",
+        "finish_reason": "stop",
+        "generated_tokens": 219
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 3.2",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 8.86,
+        "correct_answer": "8.89",
+        "finish_reason": "stop",
+        "generated_tokens": 951
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 8.87,
+        "correct_answer": "8.89",
+        "finish_reason": "stop",
+        "generated_tokens": 516
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 7.2",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.858,
+        "correct_answer": "0.858",
+        "finish_reason": "stop",
+        "generated_tokens": 384
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.858,
+        "correct_answer": "0.858",
+        "finish_reason": "stop",
+        "generated_tokens": 272
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 9.1",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "1.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 2.0,
+        "correct_answer": "1.0",
+        "finish_reason": "stop",
+        "generated_tokens": 322
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.18",
+      "base": {
+        "family": "Properties: Mechanical",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "1.21",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Properties: Mechanical",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.2,
+        "correct_answer": "1.21",
+        "finish_reason": "stop",
+        "generated_tokens": 664
+      }
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.21",
+      "base": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 216500000000000.0,
+        "correct_answer": "7.27",
+        "finish_reason": "stop",
+        "generated_tokens": 804
+      },
+      "adapter": {
+        "family": "Materials: Semiconductors",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 723.0,
+        "correct_answer": "7.27",
+        "finish_reason": "stop",
+        "generated_tokens": 529
+      }
+    },
+    {
+      "qid": "Materials_Science_and_Engineering_An_Introduction_Callister_Example 12.5",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.0,
+        "correct_answer": "1.0",
+        "finish_reason": "stop",
+        "generated_tokens": 228
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.0,
+        "correct_answer": "1.0",
+        "finish_reason": "stop",
+        "generated_tokens": 171
+      }
+    },
+    {
+      "qid": "Materials_Science_and_Engineering_An_Introduction_Callister_Example 2.1",
+      "base": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 140.59,
+        "correct_answer": "140.115",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 140.598,
+        "correct_answer": "140.115",
+        "finish_reason": "stop",
+        "generated_tokens": 482
+      }
+    },
+    {
+      "qid": "Materials_Science_and_Engineering_An_Introduction_Callister_Example 4.1",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 2.02e+25,
+        "correct_answer": "2.2e+25",
+        "finish_reason": "stop",
+        "generated_tokens": 765
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.775e+25,
+        "correct_answer": "2.2e+25",
+        "finish_reason": "stop",
+        "generated_tokens": 550
+      }
+    },
+    {
+      "qid": "Materials_Science_and_Engineering_An_Introduction_Callister_Example 5.1",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 2.4e-09,
+        "correct_answer": "2.4e-09",
+        "finish_reason": "stop",
+        "generated_tokens": 616
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 2.4e-09,
+        "correct_answer": "2.4e-09",
+        "finish_reason": "stop",
+        "generated_tokens": 421
+      }
+    },
+    {
+      "qid": "Materials_and_Process_Selection_for_Engineering_Design_Farag_Example 2.6",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "140000.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "140000.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Materials_and_Process_Selection_for_Engineering_Design_Farag_Example 7.3",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "128.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "128.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 15.2",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0204,
+        "correct_answer": "0.0204",
+        "finish_reason": "stop",
+        "generated_tokens": 323
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.02038,
+        "correct_answer": "0.0204",
+        "finish_reason": "stop",
+        "generated_tokens": 256
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 18.4",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "75.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 166.65,
+        "correct_answer": "75.0",
+        "finish_reason": "stop",
+        "generated_tokens": 432
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 19.3",
+      "base": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "3.6",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Ceramics",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 3.62,
+        "correct_answer": "3.6",
+        "finish_reason": "stop",
+        "generated_tokens": 811
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 22.1",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.36,
+        "correct_answer": "3.76",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0309,
+        "correct_answer": "3.76",
+        "finish_reason": "stop",
+        "generated_tokens": 603
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 5.6",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.7671",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.7671",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "Mechanical_Behavior_of_Materials_Hosford_mechanical behaviors Example 8.3",
+      "base": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0,
+        "correct_answer": "0.0",
+        "finish_reason": "stop",
+        "generated_tokens": 943
+      },
+      "adapter": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0,
+        "correct_answer": "0.0",
+        "finish_reason": "stop",
+        "generated_tokens": 528
+      }
+    },
+    {
+      "qid": "Physical_Metallurgy_Hosford_Example 2.2",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.31,
+        "correct_answer": "0.45",
+        "finish_reason": "stop",
+        "generated_tokens": 871
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.31,
+        "correct_answer": "0.45",
+        "finish_reason": "stop",
+        "generated_tokens": 562
+      }
+    },
+    {
+      "qid": "Physical_Metallurgy_Hosford_Example 5.1",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.24,
+        "correct_answer": "1.34",
+        "finish_reason": "stop",
+        "generated_tokens": 515
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 10.68,
+        "correct_answer": "1.34",
+        "finish_reason": "stop",
+        "generated_tokens": 583
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Example 21-4",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0445,
+        "correct_answer": "0.0428",
+        "finish_reason": "stop",
+        "generated_tokens": 450
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 0.04428,
+        "correct_answer": "0.0428",
+        "finish_reason": "stop",
+        "generated_tokens": 334
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Example 3-5",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "7.879",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 7.825,
+        "correct_answer": "7.879",
+        "finish_reason": "stop",
+        "generated_tokens": 377
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Example 3-6",
+      "base": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.86,
+        "correct_answer": "1.9",
+        "finish_reason": "stop",
+        "generated_tokens": 693
+      },
+      "adapter": {
+        "family": "Materials: Ceramics",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.2,
+        "correct_answer": "1.9",
+        "finish_reason": "stop",
+        "generated_tokens": 588
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 12-88",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "3.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "3.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-18",
+      "base": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.0117,
+        "correct_answer": "0.0117",
+        "finish_reason": "stop",
+        "generated_tokens": 385
+      },
+      "adapter": {
+        "family": "Materials: Polymers",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 0.011705,
+        "correct_answer": "0.0117",
+        "finish_reason": "stop",
+        "generated_tokens": 304
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-29",
+      "base": {
+        "family": "Structures: Composites",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1.842,
+        "correct_answer": "1.84e-05",
+        "finish_reason": "stop",
+        "generated_tokens": 358
+      },
+      "adapter": {
+        "family": "Structures: Composites",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 1.84208e-05,
+        "correct_answer": "1.84e-05",
+        "finish_reason": "stop",
+        "generated_tokens": 388
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 5-28",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.00125",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "0.00125",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 5-30",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": false,
+        "parsed_numeric": null,
+        "correct_answer": "-198.0",
+        "finish_reason": "length",
+        "generated_tokens": 1024
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": false,
+        "answer_extracted": true,
+        "parsed_numeric": 1022.0,
+        "correct_answer": "-198.0",
+        "finish_reason": "stop",
+        "generated_tokens": 967
+      }
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 6-26",
+      "base": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 50.0545,
+        "correct_answer": "50.0543",
+        "finish_reason": "stop",
+        "generated_tokens": 769
+      },
+      "adapter": {
+        "family": "Materials: Metals",
+        "is_correct": true,
+        "answer_extracted": true,
+        "parsed_numeric": 50.0545,
+        "correct_answer": "50.0543",
+        "finish_reason": "stop",
+        "generated_tokens": 472
+      }
+    }
+  ],
+  "paired_outcomes": {
+    "both_correct": 20,
+    "adapter_only_correct": 6,
+    "base_only_correct": 1,
+    "both_wrong": 33
+  },
+  "gain_mechanisms": {
+    "base_truncated_without_answer": 4,
+    "base_extracted_wrong": 2
+  },
+  "case_review": [
+    {
+      "qid": "Fundamentals_of_Materials_Instructors_Example 8.18",
+      "observation": "Base repeats the same cosine expression and truncates; adapter finishes at 781 tokens with 4.18, matching the reference."
+    },
+    {
+      "qid": "Introduction_to_Materials_Science_for_Engineers_Shackelford_12.41",
+      "observation": "Base applies an incorrect factor of 10 converting g/cm^3 to Mg/m^3 (95.9); adapter gives 9.59, within 1% of 9.58. Its explanatory text still falsely states 1 m^3 = 1000 cm^3; passing the final-answer grader does not certify its reasoning."
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-29",
+      "observation": "Base derives 1.84208e-5 but boxes 1.842; adapter boxes 1.84208e-5, passing the fixed rule. No reasoning-text answer recovery was performed."
+    },
+    {
+      "qid": "The_Science_And_Engineering_of_Materials_Askeland_Example 3-5",
+      "observation": "Adapter final 7.825 is within 1% of 7.879 despite an inaccurate intermediate cube (0.2866^3 reported as 0.02372). Final-answer accuracy is not a step-level reasoning metric.",
+      "recomputed_cube": 0.023541197896000007
+    },
+    {
+      "qid": "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 8.5",
+      "observation": "Both use arcsin(1.43/1.45); base boxes 79.9 and passes 1% tolerance against 80.5, adapter boxes 77.5 and fails. Regression retained.",
+      "recomputed_degrees": 80.47271661854764
+    }
+  ],
+  "verified": {
+    "rescored_responses": 120,
+    "paired_input_hashes": 60,
+    "actual_tokenizer_input_hashes": 120,
+    "decoded_output_token_checks": 120,
+    "eos_finish_reason_checks": 120,
+    "frozen_selection_reproduced": true,
+    "excluded_prior_questions": 30,
+    "overlap_with_prior_questions": 0,
+    "data_and_adapter_hashes": true,
+    "regenerated_report_matches": true,
+    "repeatability_probe": true,
+    "same_model_generation_environment_as_1024_pilot": true,
+    "source_code_sha256_at_review": {
+      "validation_eval.py": "949e457e39d8edd6557d8137bc539b9fe21f320e07bb7eff252a005f5d7eb731",
+      "validation_metrics.py": "1f2b8abf2b1c5b5c3bc8089a5cbee99d4fd36025b6e0a66a5a6ce8b78bdb3069",
+      "train.py": "9c1a4f6a52f0945ff7fc41befcef4fb66d646a8aef654deb02e640e43352c5c9",
+      "budget_diagnostic.py": "1bfd8e46d5c37c18334c1cd677d3b846548ed44ba0666ffe15c8eeaa30ebeb0f",
+      "generation.py": "13e0629911a66f48e5f6719c3bac4514bf2b0e210e4769d6a18c30bfe419d258",
+      "benchmark_cohort.py": "0780e9192a0e8799de774d7401c6b7867020ce63c7079c20daee019429e87807",
+      "confirmation_cohort.py": "60e78e6db112b6775b8d3704088d9baa57841e3e2151bbd4192e40de7a13a975"
+    }
+  },
+  "next_step": "First experimental version complete. Present engineering, bounded results and failure cases; further experiments are optional and require a separately frozen protocol."
+}
