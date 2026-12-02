@@ -1,0 +1,25 @@
+{
+  "status": "frozen_and_preflight_passed_inference_not_run",
+  "protocol": "training/configs/matsci_transfer_v1.json",
+  "protocol_sha256": "3d3c3857ecfa7cddeed038826ea68d5706ba29441bc3d3203b5ce55671bce9ce",
+  "scope": "MatSciBench text-only single-scalar transfer pilot; strict boxed answer and 1% tolerance; NOT full benchmark or paper-comparable score",
+  "questions": 20,
+  "generations": 40,
+  "max_new_tokens": 512,
+  "eligible_pool": 549,
+  "previously_evaluated_questions_excluded": 10,
+  "prompt_tokens_range": [
+    79,
+    866
+  ],
+  "checks": {
+    "cpu_tokenization": true,
+    "training_artifact_verification": true,
+    "paired_evaluation_dry_run": true,
+    "task_preview": true,
+    "new_cohort_tests_passed_in_training_environment": 3,
+    "general_suite_passed": 32,
+    "general_suite_skipped_training_dependency_tests": 2
+  },
+  "actual_gpu_transfer_inference": "not_run"
+}

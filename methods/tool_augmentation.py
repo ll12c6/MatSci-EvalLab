@@ -142,7 +142,7 @@ def tool_augmentation(entry, model, max_tokens, temperature, is_multimodal=False
         with print_lock:
             print(f"ERROR processing question {entry.get('qid', 'unknown')}: {err}", flush=True)
             print(f"TRACEBACK: {traceback.format_exc()}", flush=True)
-        return None
+        return {"error": str(err)}
 
 def extract_code_blocks(full_output):
     """Extract Python code blocks from the model output."""

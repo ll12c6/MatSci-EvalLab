@@ -1,0 +1,11 @@
+{
+  "generator_version": "synthetic-materials-v1",
+  "seed": 42,
+  "total": 200,
+  "split_policy": "fixed disjoint mathematical template families",
+  "generator_sha256": "116a57313b732662777ebd2f2d69116d4866031ad06d40f2b0ffd51dfe604bf7",
+  "files": {
+    "train.jsonl": "76d391177e2729da0a95eb1ee3b69b18a3d298087979a27393ef9129b98cd03d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  }
+}

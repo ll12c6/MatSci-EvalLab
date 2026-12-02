@@ -8,5 +8,21 @@
 *.pywz
 .DS_Store
 results/
+.venv/
+MatSciBench-main.zip
+datasets/
+models/
+vendor/
 
 */__pycache__/*
+
+.venv-train/
+
+# Local credentials and private key files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

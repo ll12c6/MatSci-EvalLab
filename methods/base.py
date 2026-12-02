@@ -1,4 +1,5 @@
-from utils import generate_with_api, extract_final_answer
+from utils import extract_final_answer
+from utils.api import generate_with_api_details
 from utils.image_inputs import entry_images, image_count, image_summary
 
 from methods.prompts import SYSTEM_PROMPT
@@ -23,7 +24,7 @@ def prepare_prompt(entry, is_multimodal=False):
 
 
 
-def base(entry, model, max_tokens, temperature, is_multimodal=False):
+def base(entry, model, max_tokens, temperature, is_multimodal=False, system_prompt=SYSTEM_PROMPT):
     """Process a single entry through the configured OpenAI-compatible API."""
     try:
         question_text = entry["question"]
@@ -47,11 +48,11 @@ def base(entry, model, max_tokens, temperature, is_multimodal=False):
             images = []
             
         conversation = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": question_text}
         ]
 
-        full_output, new_token_nums = generate_with_api(
+        full_output, new_token_nums, finish_reason = generate_with_api_details(
             model,
             conversation,
             max_tokens,
@@ -73,6 +74,8 @@ def base(entry, model, max_tokens, temperature, is_multimodal=False):
             "number_of_answers": number_of_answers,
             "domain": domain,
             "new_token_nums": new_token_nums,
+            "finish_reason": finish_reason,
+            "was_truncated": finish_reason == "length",
             "image": image_summary(entry),
             "image_count": image_count(entry),
         }

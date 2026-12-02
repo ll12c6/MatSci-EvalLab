@@ -1,0 +1,55 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "main",
+    "seed": 42,
+    "max_length": 2048,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0001,
+    "epochs": 1,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05
+  },
+  "resolved_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "data_sha256": {
+    "train.jsonl": "76d391177e2729da0a95eb1ee3b69b18a3d298087979a27393ef9129b98cd03d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  },
+  "training_metrics": {
+    "train_runtime": 100.4895,
+    "train_samples_per_second": 1.592,
+    "train_steps_per_second": 0.1,
+    "total_flos": 626384715863040.0,
+    "train_loss": 1.936852765083313,
+    "epoch": 1.0
+  },
+  "validation_metrics": {
+    "eval_loss": 1.7120307683944702,
+    "eval_runtime": 7.638,
+    "eval_samples_per_second": 5.237,
+    "eval_steps_per_second": 5.237,
+    "eval_entropy": 1.3378110468387603,
+    "eval_num_tokens": 28473.0,
+    "eval_mean_token_accuracy": 0.600238935649395,
+    "epoch": 1.0
+  },
+  "peak_allocated_gpu_bytes": 5076483072,
+  "adapter_files": {
+    "adapter_config.json": "2bb239f13a5c27f09bd2454187b0e58bf3aa140b5f32ce8a66efc08db2207159",
+    "adapter_model.safetensors": "47fcb5c9a474c0c0fe62d0e4a2864f67184b18fa341a3a22d2fafb479410d837",
+    "added_tokens.json": "79f6ec6fcc423d3a82bfac8b9033b1daac7b7bce06a5f5f441637b480cc605de",
+    "chat_template.jinja": "0ab115e84509e86db2bb05a63edf63778ae7fe624972cdfa982b1e59053d6710",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "README.md": "20420251a3edda3a25aac07a3a34580d77a240cb727b61935c22fcdf59151bdc",
+    "special_tokens_map.json": "f18b1acfcbf0f90b52880e2535ada7f68d6916edae1b01c43c80123011d7d175",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "e1ff43043fd7fbe07a7656d301d3c59352984be693c69c4becd4b670f52a374b",
+    "training_args.bin": "ababb94d8029ce471611e25113b8e7279d47730b95da575e89847cfea215241e",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "status": "trained",
+  "run": "results\\training\\qwen3_4b_full_20261201_113444_110158",
+  "paired_generation_evaluation": "completed: first_validation_summary.json; no accuracy gain established"
+}

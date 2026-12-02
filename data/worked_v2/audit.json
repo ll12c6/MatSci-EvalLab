@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "errors": [],
+  "total": 200,
+  "counts": {
+    "train": 160,
+    "validation": 40
+  },
+  "topics": {
+    "crystal": 50,
+    "diffusion": 50,
+    "mechanics": 50,
+    "units": 50
+  },
+  "families": {
+    "cell_density": 20,
+    "bragg_spacing": 20,
+    "arrhenius_diffusivity": 20,
+    "fick_flux": 20,
+    "axial_extension": 20,
+    "shear_strain": 20,
+    "pressure_conversion": 20,
+    "length_conversion": 20,
+    "vacancy_fraction": 10,
+    "rms_displacement": 10,
+    "elastic_energy": 10,
+    "diffusivity_conversion": 10
+  },
+  "family_overlap": [],
+  "cross_split_candidates": [],
+  "benchmark_screening": "completed",
+  "benchmark_rows": 1340,
+  "benchmark_candidates": [],
+  "near_duplicate_method": "Jaccard of number-masked word trigrams, question only",
+  "near_duplicate_threshold": 0.5,
+  "limitations": [
+    "Lexical screening cannot rule out semantic overlap or pretraining contamination.",
+    "Synthetic template coverage is narrow; validation is not a broad materials benchmark.",
+    "Numerical identities do not constitute independent expert review of all problem assumptions."
+  ],
+  "data_profile": "worked-solutions-v2",
+  "rewritten_completions": 160,
+  "unchanged_validation_records": 40,
+  "original_train_sha256": "76d391177e2729da0a95eb1ee3b69b18a3d298087979a27393ef9129b98cd03d",
+  "files": {
+    "train.jsonl": "9fdfc584b7d3e59902c5021dd0fe0314e80bb021de859a13ae22dc508227c30d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  },
+  "benchmark_sha256": "94b96f0a55b5d58a0f8a9c68799ded8f6627946239e805ac98e060c52399c1ed",
+  "audit_code_sha256": "2bfe489ac7557fdde02b812f5f1edae0ffe3bcad29b68738ac9f6e83119b0189",
+  "generator_code_sha256": "116a57313b732662777ebd2f2d69116d4866031ad06d40f2b0ffd51dfe604bf7",
+  "worked_code_sha256": "775fe9c510e2867bc372153fb8e6f71cc1bea80773fee1748b4db69a6c93196f"
+}

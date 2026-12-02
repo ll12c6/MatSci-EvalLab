@@ -95,15 +95,24 @@ def _resolve_local_dataset(dataset: str) -> Path | None:
     return None
 
 
-def load_eval_data(dataset: str = DEFAULT_DATASET, split: str = DEFAULT_SPLIT) -> List[Dict[str, Any]]:
+def load_eval_data(
+    dataset: str = DEFAULT_DATASET,
+    split: str = DEFAULT_SPLIT,
+    revision: str | None = None,
+) -> List[Dict[str, Any]]:
     local_dataset = _resolve_local_dataset(dataset)
     if local_dataset is not None:
+        if revision is not None:
+            raise ValueError("revision applies only to a Hugging Face dataset")
         return _load_local_parquet(local_dataset)
 
     try:
-        hf_dataset = _import_hf_datasets().load_dataset(dataset, split=split)
+        kwargs = {"split": split}
+        if revision is not None:
+            kwargs["revision"] = revision
+        hf_dataset = _import_hf_datasets().load_dataset(dataset, **kwargs)
     except Exception:
-        if dataset == DEFAULT_DATASET and LOCAL_DATASET.is_file():
+        if revision is None and dataset == DEFAULT_DATASET and LOCAL_DATASET.is_file():
             print(f"Falling back to local benchmark parquet: {LOCAL_DATASET}")
             return _load_local_parquet(LOCAL_DATASET)
         raise

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "model": "random tiny Qwen3; 1 layer, hidden size 32",
+  "device": "cpu",
+  "steps": 2,
+  "training_loss": 4.7045817375183105,
+  "loss_masks": {
+    "sequences": 6,
+    "supervised_tokens": 350,
+    "masked_tokens": 534
+  },
+  "lengths_all_200": {
+    "min": 99,
+    "max": 165,
+    "mean": 133.71
+  },
+  "reload_max_logit_error": 0.0,
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "transformers": "4.57.3",
+    "trl": "0.26.0",
+    "peft": "0.18.0"
+  },
+  "not_verified": [
+    "4-bit CUDA kernels",
+    "4B model memory fit",
+    "official Qwen tokenizer",
+    "domain accuracy"
+  ]
+}

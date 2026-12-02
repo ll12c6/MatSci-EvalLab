@@ -3,6 +3,21 @@ SYSTEM_PROMPT = "You are a renowned materials science engineering professor with
                 "Please reason step by step, and put the final answer inside a single box using \\boxed{...}. " \
                 "Include only the final answer inside the box, without the unit."
 
+VERIFIED_SYSTEM_PROMPT = (
+    "Solve the materials-science problem using the quantities and assumptions in the question. "
+    "Use concise reasoning, then check the sign, order of magnitude, and dimensional consistency "
+    "of numerical results before answering. Preserve the requested order for multiple answers. "
+    "Put exactly one final answer in \\boxed{...}; use an ordered tuple inside the box "
+    "when multiple values are requested. Do not include units inside the box."
+)
+
+ANSWER_FIRST_SYSTEM_PROMPT = (
+    "Solve the materials-science problem using only the quantities and assumptions in the question. "
+    "Put the answer on the first line as exactly one \\boxed{...}; use an ordered tuple for multiple values, "
+    "and omit units inside the box. Then give at most two short sentences explaining the key calculation "
+    "and checking the result's sign, magnitude, and units. Do not repeat the question or write a long derivation."
+)
+
 
 TOOL_SYSTEM_PROMPT = "You are a renowned materials science engineering professor with extensive knowledge in the field. " \
                     "Your students have presented you with a challenging question related to materials science. " \

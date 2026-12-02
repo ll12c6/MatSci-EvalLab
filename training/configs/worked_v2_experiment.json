@@ -1,0 +1,27 @@
+{
+  "treatment": "worked training completions; identical questions and hyperparameters",
+  "baseline_comparison": "results/vscode/evaluate_20261201_164757_194900/comparison/comparison.json",
+  "baseline_comparison_sha256": "3e422fe58fe336cc6fd7499904bd66cdee29d92fab4f8ff6343ace28bd9e4189",
+  "baseline_training_run": "results/training/qwen3_4b_full_20261201_113444_110158",
+  "baseline_run_manifest_sha256": "1975a6ca98ce080961f5783de69a50906474944ac63bd565ba82bcd8999f26a9",
+  "baseline_training_config": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "main",
+    "seed": 42,
+    "max_length": 2048,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0001,
+    "epochs": 1,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05
+  },
+  "resolved_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "data_dir": "data/worked_v2",
+  "model_config": "training/configs/qwen3_4b_worked_v2.json",
+  "max_new_tokens": 512,
+  "validation_policy": "same 40 development questions; never trained",
+  "restart_policy": "fresh base model; do not continue v1 adapter",
+  "limitation": "Longer completions alter supervised-token exposure; this is not a matched-token compute experiment."
+}

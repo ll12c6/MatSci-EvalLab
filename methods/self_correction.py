@@ -121,4 +121,4 @@ def self_correction(entry, model, max_tokens, temperature, is_multimodal=False):
     
     except Exception as err:
         print(f"Error processing question {entry.get('qid', 'unknown')}: {err}")
-        return None
+        return {"error": str(err)}

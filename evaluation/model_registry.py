@@ -16,7 +16,7 @@ import openai
 class ModelConfig:
     model_name: str
     endpoint_url: str
-    api_key_env: str
+    api_key_env: str | None
     multimodal: bool
 
 
@@ -99,6 +99,9 @@ def get_model_config(model: str) -> ModelConfig:
 
 
 def get_api_key(config: ModelConfig) -> str:
+    if config.api_key_env is None:
+        # Local OpenAI-compatible servers commonly accept any non-empty key.
+        return "EMPTY"
     api_key = os.environ.get(config.api_key_env)
     if not api_key:
         raise RuntimeError(

@@ -1,0 +1,15 @@
+# Portable evaluator dependencies. The model server can use its own environment.
+openai>=1.66,<3
+datasets>=3.5,<5
+pandas>=2.2,<3
+pyarrow>=20,<24
+Pillow>=11,<13
+regex>=2024.11
+sympy>=1.12,<2
+latex2sympy2-extended>=1.10,<2
+tqdm>=4.67,<5
+numpy>=1.26,<3
+multiprocess>=0.70,<1
+pebble>=5.1,<6
+python-dateutil>=2.9,<3
+timeout-decorator>=0.5,<1

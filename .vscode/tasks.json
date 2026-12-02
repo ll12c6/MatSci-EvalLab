@@ -1,0 +1,441 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MatSci: 01 检查数据和 GPU",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "检查现有数据与 NF4 GPU 后端，不下载模型",
+      "runOptions": {
+        "instanceLimit": 1,
+        "runOn": "folderOpen"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MatSci: 02 查看训练和验证样例",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "review"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "每个模板显示两条题目与解答",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 03 微型模型验证流程",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "tiny"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "本地随机微型模型，两步 QLoRA，不下载模型",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 04 官方 4B 两步试训",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "trial"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "首次会下载官方权重；记录独立结果目录",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 05 加载最近一次试训结果",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "load"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "只加载任务 04 最近一次成功的试训结果",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 06 官方 4B 完整一轮训练",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "full"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "数据与试训确认后再运行；不会自动启动",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 07 查看下载进度（不重启训练）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/watch_download.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "detail": "每 10 秒只读检查分片文件和 Xet 传输计数；不会重启或停止任务 04"
+    },
+    {
+      "label": "MatSci: 08 加载完整训练结果",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "load_full"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "加载任务 06 最近一次成功的模型",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 09 微调前后验证集对比（40 题）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "同一份权重、精度、提示和生成预算；基础模型/微调模型共 80 次生成",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 10 输出长度诊断（12 题，1024 token）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_budget"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "Fixed 3 questions per family; compare 1024-token results against the same 12 questions at 512 tokens. No retraining.",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 11 修复后小样本复测（12 题，512 token）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_fixed"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "核验真正生效的贪心解码，重复性检查通过后做 12 题配对评测；无需重新训练",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 12 V2 解答监督微调（一轮）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "train_worked"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "原 160 道训练题补充中间计算步骤；从同一基础模型独立训练，新结果目录",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 13 V2 与 V1 对照（40 题）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_worked"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "先完成任务 12，看到 TASK SUCCEEDED: train_worked 后再运行。本任务加载 V2 做 40 题评测并与 V1 比较。",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "MatSci: 14 V2 MatSciBench 迁移验证（20 题）",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "-B",
+        "${workspaceFolder}/scripts/vscode_tasks.py",
+        "evaluate_transfer"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "HF_HOME": "${workspaceFolder}/models/hf-cache",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1",
+          "PYTHONUNBUFFERED": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": false,
+        "showReuseMessage": true
+      },
+      "detail": "使用已固定的 V2 和 20 道新题做基础/V2 配对生成；单数值、纯文本子集，不是全量榜单分数",
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    }
+  ]
+}

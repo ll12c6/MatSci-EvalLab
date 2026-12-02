@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-01",
+  "status": "fixed_code_and_full_40_question_gpu_rerun_verified",
+  "note": "历史报告中的 greedy 标签错误；terminal.log 证实 do_sample=True、temperature=0.7、top_k=20、top_p=0.8。不能作为约定的贪心对照或纯预算消融结论。原始文件保留，修复后重新评测。",
+  "affected_runs": [
+    "results/vscode/evaluate_20261201_121426_679124",
+    "results/vscode/evaluate_budget_20261201_131251_316194"
+  ],
+  "log_evidence": [
+    {
+      "path": "results/vscode/evaluate_20261201_121426_679124/terminal.log",
+      "sha256": "c3afa50a7469fdd8d4ea1682ec0ef675f0e8720473deae73668fdc94d66ed48e",
+      "warnings": [
+        "`generation_config` default values have been modified to match model-specific defaults: {'do_sample': True, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8, 'bos_token_id': 151643}. If this is not desired, please set these values explicitly."
+      ]
+    },
+    {
+      "path": "results/vscode/evaluate_budget_20261201_131251_316194/terminal.log",
+      "sha256": "905a31a3c208d9c6be8b3c310944c57511699a061e4810932d99ba3b9a93980d",
+      "warnings": [
+        "`generation_config` default values have been modified to match model-specific defaults: {'do_sample': True, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8, 'bos_token_id': 151643}. If this is not desired, please set these values explicitly."
+      ]
+    }
+  ],
+  "historical_budget_metrics": {
+    "questions": 12,
+    "source_max_new_tokens": 512,
+    "target_max_new_tokens": 1024,
+    "by_mode": {
+      "base": {
+        "before": {
+          "questions": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "answer_extraction_rate": 0.5,
+          "format_valid_rate": 0.5,
+          "length_truncations": 6,
+          "generation_failures": 0,
+          "generated_tokens": 4926,
+          "generation_seconds": 322.0599668000359
+        },
+        "after": {
+          "questions": 12,
+          "correct": 5,
+          "accuracy": 0.4166666666666667,
+          "answer_extraction_rate": 0.5,
+          "format_valid_rate": 0.5,
+          "length_truncations": 6,
+          "generation_failures": 0,
+          "generated_tokens": 7837,
+          "generation_seconds": 503.4845522000687
+        },
+        "paired_comparison": {
+          "questions": 12,
+          "baseline_accuracy": 0.5,
+          "candidate_accuracy": 0.4166666666666667,
+          "accuracy_delta": -0.08333333333333333,
+          "missing_reference": 0,
+          "gradable_questions": 12,
+          "gradable_accuracy_delta": -0.08333333333333333,
+          "paired_bootstrap_95pct_ci": [
+            -0.25,
+            0.0
+          ],
+          "candidate_only_correct": 0,
+          "baseline_only_correct": 1,
+          "candidate_only_correct_qids": [],
+          "baseline_only_correct_qids": [
+            "synthetic-materials-v1-rms_displacement-42-001"
+          ],
+          "bootstrap_samples": 2000,
+          "seed": 42,
+          "by_question_type": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.5,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": -0.08333333333333333
+            }
+          },
+          "by_difficulty_level": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.5,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": -0.08333333333333333
+            }
+          },
+          "by_primary_category": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.5,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": -0.08333333333333333
+            }
+          }
+        }
+      },
+      "adapter": {
+        "before": {
+          "questions": 12,
+          "correct": 5,
+          "accuracy": 0.4166666666666667,
+          "answer_extraction_rate": 0.75,
+          "format_valid_rate": 0.75,
+          "length_truncations": 3,
+          "generation_failures": 0,
+          "generated_tokens": 3869,
+          "generation_seconds": 467.4138536999235
+        },
+        "after": {
+          "questions": 12,
+          "correct": 5,
+          "accuracy": 0.4166666666666667,
+          "answer_extraction_rate": 0.75,
+          "format_valid_rate": 0.75,
+          "length_truncations": 3,
+          "generation_failures": 0,
+          "generated_tokens": 5472,
+          "generation_seconds": 673.6442802001256
+        },
+        "paired_comparison": {
+          "questions": 12,
+          "baseline_accuracy": 0.4166666666666667,
+          "candidate_accuracy": 0.4166666666666667,
+          "accuracy_delta": 0.0,
+          "missing_reference": 0,
+          "gradable_questions": 12,
+          "gradable_accuracy_delta": 0.0,
+          "paired_bootstrap_95pct_ci": [
+            -0.25,
+            0.25
+          ],
+          "candidate_only_correct": 1,
+          "baseline_only_correct": 1,
+          "candidate_only_correct_qids": [
+            "synthetic-materials-v1-rms_displacement-42-010"
+          ],
+          "baseline_only_correct_qids": [
+            "synthetic-materials-v1-rms_displacement-42-001"
+          ],
+          "bootstrap_samples": 2000,
+          "seed": 42,
+          "by_question_type": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.4166666666666667,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": 0.0
+            }
+          },
+          "by_difficulty_level": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.4166666666666667,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": 0.0
+            }
+          },
+          "by_primary_category": {
+            "unknown": {
+              "questions": 12,
+              "baseline_accuracy": 0.4166666666666667,
+              "candidate_accuracy": 0.4166666666666667,
+              "accuracy_delta": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "historical_1024_metrics": {
+    "base": {
+      "questions": 12,
+      "correct": 5,
+      "accuracy": 0.4166666666666667,
+      "answer_extraction_rate": 0.5,
+      "format_valid_rate": 0.5,
+      "length_truncations": 6,
+      "generation_failures": 0,
+      "generated_tokens": 7837,
+      "generation_seconds": 503.4845522000687
+    },
+    "adapter": {
+      "questions": 12,
+      "correct": 5,
+      "accuracy": 0.4166666666666667,
+      "answer_extraction_rate": 0.75,
+      "format_valid_rate": 0.75,
+      "length_truncations": 3,
+      "generation_failures": 0,
+      "generated_tokens": 5472,
+      "generation_seconds": 673.6442802001256
+    }
+  },
+  "decoded_prefix_mismatches": 23,
+  "matched_responses": 24,
+  "root_cause": "Transformers 4.57.3 _prepare_generation_config merges Qwen model do_sample=True over a supplied GenerationConfig do_sample=False because False equals the global default; use_model_defaults was omitted.",
+  "fix": "Explicit use_model_defaults=False and generation kwargs; inspect actual config, save protocol/config, reject legacy comparisons, compare repeated token IDs.",
+  "regressions": {
+    "unique_cases_passed": 24,
+    "eval_environment_passed": 22,
+    "training_only_cases_passed": 2,
+    "real_4b_fixed_evaluation": "12-question and full 40-question GPU runs completed and verified"
+  },
+  "training_weights_changed": false,
+  "reference": "https://huggingface.co/docs/transformers/v4.57.3/en/main_classes/text_generation",
+  "gpu_followup": {
+    "report": "results/vscode/evaluate_fixed_20261201_161340_954907/comparison/comparison.json",
+    "report_sha256": "20769278f942703db555e35f66f489755868f470e8c271a84c5b0d9e6c562963",
+    "generation_protocol": "explicit-greedy-v1",
+    "repeatability_passed": true,
+    "base_correct": 5,
+    "adapter_correct": 6,
+    "questions": 12,
+    "full_40_question_fixed_evaluation": "completed; see full_40_question_followup"
+  },
+  "full_40_question_followup": {
+    "report": "results/vscode/evaluate_20261201_164757_194900/comparison/comparison.json",
+    "report_sha256": "3e422fe58fe336cc6fd7499904bd66cdee29d92fab4f8ff6343ace28bd9e4189",
+    "base_correct": 15,
+    "adapter_correct": 16,
+    "questions": 40,
+    "repeatability_passed": true,
+    "previous_12_question_identical_token_sequences": 24
+  }
+}

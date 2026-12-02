@@ -54,13 +54,21 @@ def generate_with_api(
     images: list[Any] | None = None,
 ) -> tuple[str, int]:
     """Generate a response through the configured OpenAI-compatible endpoint."""
+    text, tokens, _ = generate_with_api_details(model, conversation, max_tokens, temperature, images)
+    return text, tokens
+
+
+def generate_with_api_details(
+    model: str,
+    conversation: List[Dict[str, Any]],
+    max_tokens: int,
+    temperature: float | None,
+    images: list[Any] | None = None,
+) -> tuple[str, int, str | None]:
+    """Return response text, output tokens, and the provider's finish reason."""
     messages = add_openai_images_to_messages(conversation, images or [])
     params = _completion_params(model, messages, max_tokens, temperature)
 
-    try:
-        response = openai.chat.completions.create(**params)
-        message = response.choices[0].message
-        return _message_text(message).strip(), _completion_tokens(response)
-    except Exception as exc:
-        print(f"Error with OpenAI-compatible API ({model}): {exc}")
-        return "", 0
+    response = openai.chat.completions.create(**params)
+    choice = response.choices[0]
+    return _message_text(choice.message).strip(), _completion_tokens(response), choice.finish_reason

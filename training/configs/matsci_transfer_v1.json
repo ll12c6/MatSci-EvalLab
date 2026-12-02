@@ -1,0 +1,111 @@
+{
+  "format": "matsci-scalar-transfer-v1",
+  "scope": "MatSciBench text-only single-scalar transfer pilot; strict boxed answer and 1% tolerance; NOT full benchmark or paper-comparable score",
+  "sample_size": 20,
+  "seed": 42,
+  "max_prompt_tokens": 1024,
+  "max_new_tokens": 512,
+  "selection": "NUM, single, no images, scalar reference supported by fixed grader; exclude previous benchmark CSV qids; <=1024 prompt tokens; SHA256(seed:qid)",
+  "training_run": "results/training/qwen3_4b_train_worked_20261201_184400_505984",
+  "training_run_manifest_sha256": "12b7f88737928cb5449458948ca14364f01a69506c4f8a8f1cb4318ae1e50a78",
+  "data_dir": "data/worked_v2",
+  "parquet": "datasets/MatSciBench/MatSciBench.parquet",
+  "parquet_sha256": "94b96f0a55b5d58a0f8a9c68799ded8f6627946239e805ac98e060c52399c1ed",
+  "qids": [
+    "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 7.8",
+    "Fundamentals_of_Materials_Instructors_Example 11.9",
+    "Fundamentals_of_Materials_Instructors_Example 2.15",
+    "Fundamentals_of_Materials_Instructors_Example 3.20",
+    "Fundamentals_of_Materials_Instructors_Example 3.43",
+    "Fundamentals_of_Materials_Instructors_Example 6.42",
+    "Fundamentals_of_Materials_Instructors_Example 7.40",
+    "Fundamentals_of_Materials_Instructors_Example 8.12",
+    "Fundamentals_of_Materials_Instructors_Example 9.7",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_12.7",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_13.51",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 14.12",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 14.1",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.19",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 4.4",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 7.3",
+    "Materials_Science_and_Engineering_An_Introduction_Callister_Example 18.4",
+    "Materials_and_Process_Selection_for_Engineering_Design_Farag_3.6",
+    "The_Science_And_Engineering_of_Materials_Askeland_Problem 13-49",
+    "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-40"
+  ],
+  "selected_records_sha256": "51195c42d51a5fda706361485a43ab686bfb1e07e597756d9d77bfaa624e745e",
+  "prompt_tokens": {
+    "Electronic_Magnetic_and_Optical_Materials_Fulay_Example 7.8": 191,
+    "Fundamentals_of_Materials_Instructors_Example 11.9": 133,
+    "Fundamentals_of_Materials_Instructors_Example 2.15": 100,
+    "Fundamentals_of_Materials_Instructors_Example 3.20": 117,
+    "Fundamentals_of_Materials_Instructors_Example 3.43": 184,
+    "Fundamentals_of_Materials_Instructors_Example 6.42": 866,
+    "Fundamentals_of_Materials_Instructors_Example 7.40": 118,
+    "Fundamentals_of_Materials_Instructors_Example 8.12": 161,
+    "Fundamentals_of_Materials_Instructors_Example 9.7": 207,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_12.7": 120,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_13.51": 202,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 14.12": 306,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 14.1": 97,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.19": 93,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 4.4": 87,
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 7.3": 143,
+    "Materials_Science_and_Engineering_An_Introduction_Callister_Example 18.4": 171,
+    "Materials_and_Process_Selection_for_Engineering_Design_Farag_3.6": 134,
+    "The_Science_And_Engineering_of_Materials_Askeland_Problem 13-49": 113,
+    "The_Science_And_Engineering_of_Materials_Askeland_Problem 21-40": 79
+  },
+  "selection_counts": {
+    "total": 1340,
+    "not_text_single_scalar": 760,
+    "previously_evaluated": 10,
+    "prompt_too_long": 21,
+    "eligible": 549
+  },
+  "excluded_qids": [
+    "Fundamentals_of_Materials_Instructors_Example 15.27",
+    "Fundamentals_of_Materials_Instructors_Example 3.2",
+    "Fundamentals_of_Materials_Instructors_Example 3.33",
+    "Fundamentals_of_Materials_Instructors_Example 4.8",
+    "Fundamentals_of_Materials_Instructors_Example 6.45",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 3.14",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_Example 3.15",
+    "Introduction_to_Materials_Science_for_Engineers_Shackelford_PP 3.6",
+    "The_Science_And_Engineering_of_Materials_Askeland_Example 17-3",
+    "The_Science_And_Engineering_of_Materials_Askeland_Problem 13-20"
+  ],
+  "exclusion_sources": [
+    {
+      "path": "results/local_experiment/qwen3-4b-q4km_base_20261121_084445_805890Z.csv",
+      "sha256": "0a2f8b94ab0cd055440e0262685d99a41a10a92437a36d76de674ae20156ae68",
+      "qids": 10
+    },
+    {
+      "path": "results/local_experiment/qwen3-4b-q4km_verified_20261121_084949_260763Z.csv",
+      "sha256": "93fcb7cce48b305e6d7aae44e7aeb57c2bf4d1bbc15e47022533cd9c226ec224",
+      "qids": 10
+    },
+    {
+      "path": "results/local_experiment/qwen3-4b-q4km_verified_20261122_124002_865119Z.csv",
+      "sha256": "ef4a1e01c34e948d6d5bc6ede85d504cef5dfac4d2f307c8ec085d07c752d2ca",
+      "qids": 10
+    },
+    {
+      "path": "results/local_smoke/qwen3-4b-q4km_base_20261121_083753_943745Z.csv",
+      "sha256": "ce79cb8f28de202d51931f890409ee8094a8534e59c6e48fb573e2cc8c05b6a7",
+      "qids": 10
+    }
+  ],
+  "category_counts": {
+    "Materials: Glasses": 1,
+    "Materials: Metals": 14,
+    "Fundamental: Diffusion & Kinetics": 1,
+    "Materials: Elastomers": 1,
+    "Materials: Semiconductors": 1,
+    "Properties: Mechanical": 2
+  },
+  "preparation_code_sha256": "0780e9192a0e8799de774d7401c6b7867020ce63c7079c20daee019429e87807",
+  "grading": "last boxed scalar, relative tolerance 1%, no absolute tolerance; no reference-dependent extraction",
+  "limitation": "Small filtered pilot, not full MatSciBench; lexical auditing does not establish absence of pretraining contamination."
+}

@@ -1,0 +1,8 @@
+# Install a CUDA-compatible PyTorch separately in an isolated environment.
+# API versions targeted by training/train.py; GPU execution must be validated on the target machine.
+transformers==4.57.3
+trl==0.26.0
+peft==0.18.0
+accelerate==1.12.0
+bitsandbytes==0.50.2
+datasets==4.4.1

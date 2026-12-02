@@ -1,0 +1,5 @@
+# Preserve byte-hashed source, data, and provenance across checkouts.
+*.py -text
+*.json -text
+*.jsonl -text
+*.csv -text

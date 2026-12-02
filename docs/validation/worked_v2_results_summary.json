@@ -1,0 +1,299 @@
+{
+  "scope": "40 synthetic DEVELOPMENT validation questions, not a MatSciBench score",
+  "training": {
+    "run": "results/training/qwen3_4b_train_worked_20261201_184400_505984",
+    "run_manifest_sha256": "12b7f88737928cb5449458948ca14364f01a69506c4f8a8f1cb4318ae1e50a78",
+    "status": "trained",
+    "data_profile": "worked-solutions-v2",
+    "resolved_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "config": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "seed": 42,
+      "max_length": 2048,
+      "batch_size": 1,
+      "gradient_accumulation_steps": 16,
+      "learning_rate": 0.0001,
+      "epochs": 1,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05
+    },
+    "data_sha256": {
+      "train.jsonl": "9fdfc584b7d3e59902c5021dd0fe0314e80bb021de859a13ae22dc508227c30d",
+      "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+    },
+    "training_metrics": {
+      "train_runtime": 122.6672,
+      "train_samples_per_second": 1.304,
+      "train_steps_per_second": 0.082,
+      "total_flos": 850997083683840.0,
+      "train_loss": 1.4558738827705384,
+      "epoch": 1.0
+    },
+    "validation_metrics": {
+      "eval_loss": 1.8122107982635498,
+      "eval_runtime": 6.5784,
+      "eval_samples_per_second": 6.08,
+      "eval_steps_per_second": 6.08,
+      "eval_entropy": 1.2983867406845093,
+      "eval_num_tokens": 38683.0,
+      "eval_mean_token_accuracy": 0.602145154774189,
+      "epoch": 1.0
+    },
+    "peak_allocated_gpu_bytes": 5311710208,
+    "loss_mask_check": {
+      "sequences": 200,
+      "supervised_tokens": 25372,
+      "masked_tokens": 20343
+    },
+    "adapter_files": {
+      "adapter_config.json": "ebeb8022d656aca5b6de9d62e209072bddea79ca5bef2ddaec3b59da3b113360",
+      "adapter_model.safetensors": "d1509c50c0c3823bd59db897dc8a74e35af494e7d9ca8cbb9c64b55dd604fedb",
+      "added_tokens.json": "79f6ec6fcc423d3a82bfac8b9033b1daac7b7bce06a5f5f441637b480cc605de",
+      "chat_template.jinja": "0ab115e84509e86db2bb05a63edf63778ae7fe624972cdfa982b1e59053d6710",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "README.md": "20420251a3edda3a25aac07a3a34580d77a240cb727b61935c22fcdf59151bdc",
+      "special_tokens_map.json": "f18b1acfcbf0f90b52880e2535ada7f68d6916edae1b01c43c80123011d7d175",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "e1ff43043fd7fbe07a7656d301d3c59352984be693c69c4becd4b670f52a374b",
+      "training_args.bin": "4fa1757f55eba1a3d9a3c98aa54930cabe02618fc41c663a3b1013a7f61828fa",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "overall": {
+    "base": {
+      "questions": 40,
+      "correct": 15,
+      "accuracy": 0.375,
+      "answer_extraction_rate": 0.425,
+      "format_valid_rate": 0.425,
+      "length_truncations": 23,
+      "generation_failures": 0,
+      "generated_tokens": 16124,
+      "generation_seconds": 1006.8307736000861
+    },
+    "v1": {
+      "questions": 40,
+      "correct": 16,
+      "accuracy": 0.4,
+      "answer_extraction_rate": 0.775,
+      "format_valid_rate": 0.775,
+      "length_truncations": 9,
+      "generation_failures": 0,
+      "generated_tokens": 12459,
+      "generation_seconds": 1229.7672600998194
+    },
+    "v2": {
+      "questions": 40,
+      "correct": 20,
+      "accuracy": 0.5,
+      "answer_extraction_rate": 0.925,
+      "format_valid_rate": 0.925,
+      "length_truncations": 2,
+      "generation_failures": 0,
+      "generated_tokens": 9043,
+      "generation_seconds": 1046.676723099954
+    }
+  },
+  "by_family": {
+    "diffusivity_conversion": {
+      "v1": {
+        "questions": 10,
+        "correct": 10,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 987,
+        "generation_seconds": 98.69548049994046
+      },
+      "v2": {
+        "questions": 10,
+        "correct": 9,
+        "accuracy": 0.9,
+        "answer_extraction_rate": 0.9,
+        "format_valid_rate": 0.9,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 1014,
+        "generation_seconds": 117.24274959997274
+      }
+    },
+    "elastic_energy": {
+      "v1": {
+        "questions": 10,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.2,
+        "format_valid_rate": 0.2,
+        "length_truncations": 8,
+        "generation_failures": 0,
+        "generated_tokens": 4962,
+        "generation_seconds": 516.261859100021
+      },
+      "v2": {
+        "questions": 10,
+        "correct": 8,
+        "accuracy": 0.8,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 2812,
+        "generation_seconds": 327.6689155001077
+      }
+    },
+    "rms_displacement": {
+      "v1": {
+        "questions": 10,
+        "correct": 4,
+        "accuracy": 0.4,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 2579,
+        "generation_seconds": 242.15238200000022
+      },
+      "v2": {
+        "questions": 10,
+        "correct": 3,
+        "accuracy": 0.3,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 2437,
+        "generation_seconds": 280.7764016999863
+      }
+    },
+    "vacancy_fraction": {
+      "v1": {
+        "questions": 10,
+        "correct": 2,
+        "accuracy": 0.2,
+        "answer_extraction_rate": 0.9,
+        "format_valid_rate": 0.9,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 3931,
+        "generation_seconds": 372.65753849985776
+      },
+      "v2": {
+        "questions": 10,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.8,
+        "format_valid_rate": 0.8,
+        "length_truncations": 2,
+        "generation_failures": 0,
+        "generated_tokens": 2780,
+        "generation_seconds": 320.9886562998872
+      }
+    }
+  },
+  "paired_v1_v2": {
+    "questions": 40,
+    "baseline_accuracy": 0.4,
+    "candidate_accuracy": 0.5,
+    "accuracy_delta": 0.1,
+    "missing_reference": 0,
+    "gradable_questions": 40,
+    "gradable_accuracy_delta": 0.1,
+    "paired_bootstrap_95pct_ci": [
+      -0.075,
+      0.25
+    ],
+    "candidate_only_correct": 8,
+    "baseline_only_correct": 4,
+    "candidate_only_correct_qids": [
+      "synthetic-materials-v1-elastic_energy-42-001",
+      "synthetic-materials-v1-elastic_energy-42-002",
+      "synthetic-materials-v1-elastic_energy-42-003",
+      "synthetic-materials-v1-elastic_energy-42-005",
+      "synthetic-materials-v1-elastic_energy-42-006",
+      "synthetic-materials-v1-elastic_energy-42-007",
+      "synthetic-materials-v1-elastic_energy-42-008",
+      "synthetic-materials-v1-elastic_energy-42-010"
+    ],
+    "baseline_only_correct_qids": [
+      "synthetic-materials-v1-diffusivity_conversion-42-010",
+      "synthetic-materials-v1-rms_displacement-42-003",
+      "synthetic-materials-v1-vacancy_fraction-42-007",
+      "synthetic-materials-v1-vacancy_fraction-42-009"
+    ],
+    "bootstrap_samples": 2000,
+    "seed": 42,
+    "by_question_type": {
+      "NUM": {
+        "questions": 40,
+        "baseline_accuracy": 0.4,
+        "candidate_accuracy": 0.5,
+        "accuracy_delta": 0.1
+      }
+    },
+    "by_difficulty_level": {
+      "unknown": {
+        "questions": 40,
+        "baseline_accuracy": 0.4,
+        "candidate_accuracy": 0.5,
+        "accuracy_delta": 0.1
+      }
+    },
+    "by_primary_category": {
+      "diffusivity_conversion": {
+        "questions": 10,
+        "baseline_accuracy": 1.0,
+        "candidate_accuracy": 0.9,
+        "accuracy_delta": -0.1
+      },
+      "elastic_energy": {
+        "questions": 10,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.8,
+        "accuracy_delta": 0.8
+      },
+      "rms_displacement": {
+        "questions": 10,
+        "baseline_accuracy": 0.4,
+        "candidate_accuracy": 0.3,
+        "accuracy_delta": -0.1
+      },
+      "vacancy_fraction": {
+        "questions": 10,
+        "baseline_accuracy": 0.2,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": -0.2
+      }
+    },
+    "scope": "v1 adapter versus v2 adapter on the same synthetic DEVELOPMENT validation set",
+    "identical_base_outputs": 40,
+    "limitation": "Template correlation, small sample and developer exposure prevent a final benchmark claim.",
+    "source_report_sha256": {
+      "v1": "3e422fe58fe336cc6fd7499904bd66cdee29d92fab4f8ff6343ace28bd9e4189",
+      "v2": "4bf5d321802e6c4abc85e06a4785bbe4af98d116a78e0b44855efa6d37b2ebda"
+    },
+    "source_reports": {
+      "v1": "D:\\Users\\Lzc\\Desktop\\codex\\matsci\\results\\vscode\\evaluate_20261201_164757_194900\\comparison\\comparison.json",
+      "v2": "D:\\Users\\Lzc\\Desktop\\codex\\matsci\\results\\vscode\\evaluate_worked_20261201_191025_396450\\comparison\\comparison.json"
+    }
+  },
+  "verified": {
+    "rescored_responses": 80,
+    "adapter_artifact_hashes": true,
+    "training_data_and_manifest_hashes": true,
+    "source_report_hashes": true,
+    "recomputed_paired_report": true,
+    "identical_base_token_outputs": 40
+  },
+  "format_regression": {
+    "qid": "synthetic-materials-v1-diffusivity_conversion-42-010",
+    "observation": "Numerically correct 0.076604 but no boxed answer; retained as incorrect under the fixed scoring protocol."
+  },
+  "source_report": "results/vscode/evaluate_worked_20261201_191025_396450/comparison/comparison.json",
+  "source_report_sha256": "4bf5d321802e6c4abc85e06a4785bbe4af98d116a78e0b44855efa6d37b2ebda",
+  "paired_report_sha256": "800b35d24780978c640c555617aa38bafee8857eabfab14e7f694068c0c7b9aa",
+  "next_step": "Frozen MatSciBench transfer pilot, task 14; not yet run."
+}

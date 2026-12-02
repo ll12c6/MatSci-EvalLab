@@ -1,0 +1,289 @@
+{
+  "protocol_correction": {
+    "status": "historical_sampling_run_mislabeled_greedy",
+    "note": "历史报告中的 greedy 标签错误；terminal.log 证实 do_sample=True、temperature=0.7、top_k=20、top_p=0.8。不能作为约定的贪心对照或纯预算消融结论。原始文件保留，修复后重新评测。"
+  },
+  "scope": "self-authored synthetic validation; NOT MatSciBench test accuracy",
+  "grading": {
+    "relative_tolerance": 0.01,
+    "absolute_tolerance": 0,
+    "answer_policy": "last boxed scalar only; no reference-dependent extraction"
+  },
+  "overall": {
+    "base": {
+      "questions": 40,
+      "correct": 16,
+      "accuracy": 0.4,
+      "answer_extraction_rate": 0.425,
+      "format_valid_rate": 0.425,
+      "length_truncations": 23,
+      "generation_failures": 0,
+      "generated_tokens": 16160,
+      "generation_seconds": 1023.983552700025
+    },
+    "adapter": {
+      "questions": 40,
+      "correct": 15,
+      "accuracy": 0.375,
+      "answer_extraction_rate": 0.7,
+      "format_valid_rate": 0.7,
+      "length_truncations": 12,
+      "generation_failures": 0,
+      "generated_tokens": 13246,
+      "generation_seconds": 1573.472083899891
+    }
+  },
+  "by_family": {
+    "diffusivity_conversion": {
+      "base": {
+        "questions": 10,
+        "correct": 10,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 1600,
+        "generation_seconds": 84.08199890016112
+      },
+      "adapter": {
+        "questions": 10,
+        "correct": 10,
+        "accuracy": 1.0,
+        "answer_extraction_rate": 1.0,
+        "format_valid_rate": 1.0,
+        "length_truncations": 0,
+        "generation_failures": 0,
+        "generated_tokens": 1100,
+        "generation_seconds": 107.26587820006534
+      }
+    },
+    "elastic_energy": {
+      "base": {
+        "questions": 10,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 10,
+        "generation_failures": 0,
+        "generated_tokens": 5120,
+        "generation_seconds": 316.2837002999149
+      },
+      "adapter": {
+        "questions": 10,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.1,
+        "format_valid_rate": 0.1,
+        "length_truncations": 9,
+        "generation_failures": 0,
+        "generated_tokens": 4972,
+        "generation_seconds": 554.2357996999053
+      }
+    },
+    "rms_displacement": {
+      "base": {
+        "questions": 10,
+        "correct": 6,
+        "accuracy": 0.6,
+        "answer_extraction_rate": 0.7,
+        "format_valid_rate": 0.7,
+        "length_truncations": 3,
+        "generation_failures": 0,
+        "generated_tokens": 4320,
+        "generation_seconds": 275.5668498999439
+      },
+      "adapter": {
+        "questions": 10,
+        "correct": 3,
+        "accuracy": 0.3,
+        "answer_extraction_rate": 0.8,
+        "format_valid_rate": 0.8,
+        "length_truncations": 2,
+        "generation_failures": 0,
+        "generated_tokens": 3736,
+        "generation_seconds": 465.27517159987474
+      }
+    },
+    "vacancy_fraction": {
+      "base": {
+        "questions": 10,
+        "correct": 0,
+        "accuracy": 0.0,
+        "answer_extraction_rate": 0.0,
+        "format_valid_rate": 0.0,
+        "length_truncations": 10,
+        "generation_failures": 0,
+        "generated_tokens": 5120,
+        "generation_seconds": 348.05100360000506
+      },
+      "adapter": {
+        "questions": 10,
+        "correct": 2,
+        "accuracy": 0.2,
+        "answer_extraction_rate": 0.9,
+        "format_valid_rate": 0.9,
+        "length_truncations": 1,
+        "generation_failures": 0,
+        "generated_tokens": 3438,
+        "generation_seconds": 446.6952344000456
+      }
+    }
+  },
+  "paired_comparison": {
+    "questions": 40,
+    "baseline_accuracy": 0.4,
+    "candidate_accuracy": 0.375,
+    "accuracy_delta": -0.025,
+    "missing_reference": 0,
+    "gradable_questions": 40,
+    "gradable_accuracy_delta": -0.025,
+    "paired_bootstrap_95pct_ci": [
+      -0.125,
+      0.075
+    ],
+    "candidate_only_correct": 2,
+    "baseline_only_correct": 3,
+    "candidate_only_correct_qids": [
+      "synthetic-materials-v1-vacancy_fraction-42-003",
+      "synthetic-materials-v1-vacancy_fraction-42-007"
+    ],
+    "baseline_only_correct_qids": [
+      "synthetic-materials-v1-rms_displacement-42-002",
+      "synthetic-materials-v1-rms_displacement-42-004",
+      "synthetic-materials-v1-rms_displacement-42-010"
+    ],
+    "bootstrap_samples": 2000,
+    "seed": 42,
+    "by_question_type": {
+      "NUM": {
+        "questions": 40,
+        "baseline_accuracy": 0.4,
+        "candidate_accuracy": 0.375,
+        "accuracy_delta": -0.025
+      }
+    },
+    "by_difficulty_level": {
+      "unknown": {
+        "questions": 40,
+        "baseline_accuracy": 0.4,
+        "candidate_accuracy": 0.375,
+        "accuracy_delta": -0.025
+      }
+    },
+    "by_primary_category": {
+      "diffusivity_conversion": {
+        "questions": 10,
+        "baseline_accuracy": 1.0,
+        "candidate_accuracy": 1.0,
+        "accuracy_delta": 0.0
+      },
+      "elastic_energy": {
+        "questions": 10,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "accuracy_delta": 0.0
+      },
+      "rms_displacement": {
+        "questions": 10,
+        "baseline_accuracy": 0.6,
+        "candidate_accuracy": 0.3,
+        "accuracy_delta": -0.3
+      },
+      "vacancy_fraction": {
+        "questions": 10,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.2,
+        "accuracy_delta": 0.2
+      }
+    }
+  },
+  "limitations": [
+    "40 synthetic questions in 4 held-out template families; limited domain coverage.",
+    "Bootstrap resamples questions and does not account for correlations within template families.",
+    "Unsupported answer notation is counted as an extraction failure; review raw outputs.",
+    "Latency is serial wall time, not a controlled throughput benchmark."
+  ],
+  "provenance": {
+    "status": "completed",
+    "scope": "synthetic validation",
+    "run_manifest_sha256": "1975a6ca98ce080961f5783de69a50906474944ac63bd565ba82bcd8999f26a9",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "adapter_files": {
+      "adapter_config.json": "2bb239f13a5c27f09bd2454187b0e58bf3aa140b5f32ce8a66efc08db2207159",
+      "adapter_model.safetensors": "47fcb5c9a474c0c0fe62d0e4a2864f67184b18fa341a3a22d2fafb479410d837",
+      "added_tokens.json": "79f6ec6fcc423d3a82bfac8b9033b1daac7b7bce06a5f5f441637b480cc605de",
+      "chat_template.jinja": "0ab115e84509e86db2bb05a63edf63778ae7fe624972cdfa982b1e59053d6710",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "README.md": "20420251a3edda3a25aac07a3a34580d77a240cb727b61935c22fcdf59151bdc",
+      "special_tokens_map.json": "f18b1acfcbf0f90b52880e2535ada7f68d6916edae1b01c43c80123011d7d175",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "e1ff43043fd7fbe07a7656d301d3c59352984be693c69c4becd4b670f52a374b",
+      "training_args.bin": "ababb94d8029ce471611e25113b8e7279d47730b95da575e89847cfea215241e",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "validation_sha256": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da",
+    "qids": [
+      "synthetic-materials-v1-diffusivity_conversion-42-001",
+      "synthetic-materials-v1-diffusivity_conversion-42-002",
+      "synthetic-materials-v1-diffusivity_conversion-42-003",
+      "synthetic-materials-v1-diffusivity_conversion-42-004",
+      "synthetic-materials-v1-diffusivity_conversion-42-005",
+      "synthetic-materials-v1-diffusivity_conversion-42-006",
+      "synthetic-materials-v1-diffusivity_conversion-42-007",
+      "synthetic-materials-v1-diffusivity_conversion-42-008",
+      "synthetic-materials-v1-diffusivity_conversion-42-009",
+      "synthetic-materials-v1-diffusivity_conversion-42-010",
+      "synthetic-materials-v1-elastic_energy-42-001",
+      "synthetic-materials-v1-elastic_energy-42-002",
+      "synthetic-materials-v1-elastic_energy-42-003",
+      "synthetic-materials-v1-elastic_energy-42-004",
+      "synthetic-materials-v1-elastic_energy-42-005",
+      "synthetic-materials-v1-elastic_energy-42-006",
+      "synthetic-materials-v1-elastic_energy-42-007",
+      "synthetic-materials-v1-elastic_energy-42-008",
+      "synthetic-materials-v1-elastic_energy-42-009",
+      "synthetic-materials-v1-elastic_energy-42-010",
+      "synthetic-materials-v1-rms_displacement-42-001",
+      "synthetic-materials-v1-rms_displacement-42-002",
+      "synthetic-materials-v1-rms_displacement-42-003",
+      "synthetic-materials-v1-rms_displacement-42-004",
+      "synthetic-materials-v1-rms_displacement-42-005",
+      "synthetic-materials-v1-rms_displacement-42-006",
+      "synthetic-materials-v1-rms_displacement-42-007",
+      "synthetic-materials-v1-rms_displacement-42-008",
+      "synthetic-materials-v1-rms_displacement-42-009",
+      "synthetic-materials-v1-rms_displacement-42-010",
+      "synthetic-materials-v1-vacancy_fraction-42-001",
+      "synthetic-materials-v1-vacancy_fraction-42-002",
+      "synthetic-materials-v1-vacancy_fraction-42-003",
+      "synthetic-materials-v1-vacancy_fraction-42-004",
+      "synthetic-materials-v1-vacancy_fraction-42-005",
+      "synthetic-materials-v1-vacancy_fraction-42-006",
+      "synthetic-materials-v1-vacancy_fraction-42-007",
+      "synthetic-materials-v1-vacancy_fraction-42-008",
+      "synthetic-materials-v1-vacancy_fraction-42-009",
+      "synthetic-materials-v1-vacancy_fraction-42-010"
+    ],
+    "max_new_tokens": 512,
+    "precision": "NF4 weights + BF16 base computation",
+    "comparison": "one loaded PeftModel, disable_adapter context for baseline",
+    "prompt_policy": "validation prompt messages only; reference/completion excluded",
+    "generation": "greedy, one beam, identical budget; alternate first mode per question",
+    "code_sha256": {
+      "validation_eval.py": "b2dc156b4cb79de3e766021fe0237d9aba5897164dacc6b6be385e8a16d98228",
+      "validation_metrics.py": "99493166d2a3f592a796d0c8f987138e6d29376ec8c138b3cb4860a400e37eca",
+      "train.py": "112efdbd8f32246896d061e149f712c20bf69fcdb40628eef31ed66d7ddd4d0a"
+    },
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "transformers": "4.57.3",
+      "peft": "0.18.0",
+      "bitsandbytes": "0.50.2"
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "responses_sha256": "db105cde4e76bb9b8fb877b03e844500a905762c3058b602612caf422cd0e37b"
+  }
+}

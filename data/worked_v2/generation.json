@@ -1,0 +1,14 @@
+{
+  "data_profile": "worked-solutions-v2",
+  "source_files": {
+    "train.jsonl": "76d391177e2729da0a95eb1ee3b69b18a3d298087979a27393ef9129b98cd03d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  },
+  "files": {
+    "train.jsonl": "9fdfc584b7d3e59902c5021dd0fe0314e80bb021de859a13ae22dc508227c30d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  },
+  "worked_code_sha256": "775fe9c510e2867bc372153fb8e6f71cc1bea80773fee1748b4db69a6c93196f",
+  "treatment": "completion content only; identical 160 prompts, same order, 40 validation rows byte-for-byte",
+  "limitation": "No new template coverage; validation is a development set. Longer targets change supervised-token exposure."
+}

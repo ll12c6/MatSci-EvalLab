@@ -1,0 +1,43 @@
+{
+  "status": "data_and_cpu_checks_passed_gpu_training_pending",
+  "data_profile": "worked-solutions-v2",
+  "train_records": 160,
+  "validation_records": 40,
+  "rewritten_completions": 160,
+  "independently_recomputed_steps": 480,
+  "train_lengths": {
+    "min": 153,
+    "max": 364,
+    "mean": 241.76875
+  },
+  "validation_lengths": {
+    "min": 155,
+    "max": 208,
+    "mean": 175.8
+  },
+  "files": {
+    "train.jsonl": "9fdfc584b7d3e59902c5021dd0fe0314e80bb021de859a13ae22dc508227c30d",
+    "validation.jsonl": "d0b2179f4f6259de04c24bb38686971c050de4e97378a7f9bae51180051804da"
+  },
+  "validation_byte_identical_to_v1": true,
+  "benchmark_rows": 1340,
+  "benchmark_candidates": 0,
+  "regression_cases_passed": 31,
+  "tests_note": "24 prior/current regression cases plus 7 worked-data/comparison/routing cases; Transformers-specific cases run in .venv-train.",
+  "v1_preflight_passed": true,
+  "v2_preflight_passed": true,
+  "task_12_preview_passed": true,
+  "task_13_routing_fixture_passed": true,
+  "actual_v2_training": "not_run",
+  "actual_v2_gpu_memory": "not_checked",
+  "actual_v2_adapter_reload": "not_run",
+  "baseline_report": "results/vscode/evaluate_20261201_164757_194900/comparison/comparison.json",
+  "baseline_report_sha256": "3e422fe58fe336cc6fd7499904bd66cdee29d92fab4f8ff6343ace28bd9e4189",
+  "preparation_code_sha256": {
+    "worked_data.py": "775fe9c510e2867bc372153fb8e6f71cc1bea80773fee1748b4db69a6c93196f",
+    "train.py": "9c1a4f6a52f0945ff7fc41befcef4fb66d646a8aef654deb02e640e43352c5c9",
+    "compare_adapters.py": "eaec8dea87cb382a41613d8fb764a951e5183df50bc555db427878764c48a6dd"
+  },
+  "record_scope": "Historical pre-training preparation snapshot",
+  "completed_followup": "docs/validation/worked_v2_results_summary.json"
+}
