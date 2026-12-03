@@ -1,8 +1,8 @@
-# MatSci-EvalLab：项目设计、结果与简历表述
+# MatSci-EvalLab：项目设计与实验协议
 
 ## 项目定位
 
-这是基于 [MatSciBench 原项目](https://github.com/Jun-Kai-Zhang/MatSciBench) 的评测工程扩展。原作者提供材料科学题集、基础评测流程和四种推理方法。本工作区新增确定性抽样、失败样本保留、本地模型服务接入、运行清单、分组统计、配对实验比较，以及单次生成的 `verified` 材料科学自检提示方案。简历应明确写“基于 MatSciBench 构建评测扩展”，不要把原始题集和原始方法写成自己的原创成果。
+这是基于 [MatSciBench 原项目](https://github.com/Jun-Kai-Zhang/MatSciBench) 的评测工程扩展。原作者提供材料科学题集、基础评测流程和四种推理方法。本工作区新增确定性抽样、失败样本保留、本地模型服务接入、运行清单、分组统计、配对实验比较，以及单次生成的 `verified` 材料科学自检提示方案。原始题集与方法的来源见 [来源与贡献说明](../UPSTREAM.md)。
 
 本地上游基线固定为提交 `042be2852ea6005a021d03f6501b0a56349bbda0`。本次检查的数据集版本为 `a8ddd710ba59818709b20f0e9cfc984aaa7a7f81`，Parquet SHA-256 为 `94b96f0a55b5d58a0f8a9c68799ded8f6627946239e805ac98e060c52399c1ed`。
 
@@ -24,7 +24,7 @@
 
 本地固定版本共有 1,340 题：`NUM` 1,238 题、`FORMULA` 102 题；315 题含图片，因此纯文本模型能覆盖 1,025 题。难度分布为 easy 680、medium 390、hard 270。题号无重复，但 `Materials_and_Process_Selection_for_Engineering_Design_Farag_Example 3.6` 的参考答案为空。原数值判分器把该题判错，所以本项目保留原分母口径，同时单列有参考答案题目的准确率。可运行 `python -m evaluation.audit_dataset --dataset datasets/MatSciBench/MatSciBench.parquet` 复核。
 
-本地 GPU 的 10 题基线与两种提示方案的实测记录见 [实验日志](EXPERIMENT_LOG_ZH.md)。早期 10 题提示方案未观察到提升；后续 V2 的 40 题合成开发集观察结果见文末，两者不合并计分。
+本地 GPU 的 10 题基线与两种提示方案的实测记录见 [实验日志](EXPERIMENT_LOG_ZH.md)。早期 10 题提示方案未观察到提升；后续 V2 的 40 题合成开发集观察结果见 [结果摘要](validation/worked_v2_results_summary.json)，两者不合并计分。
 
 ## 实验协议
 

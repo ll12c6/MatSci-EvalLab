@@ -1768,5 +1768,5 @@
       "confirmation_cohort.py": "60e78e6db112b6775b8d3704088d9baa57841e3e2151bbd4192e40de7a13a975"
     }
   },
-  "next_step": "First experimental version complete. Present engineering, bounded results and failure cases; further experiments are optional and require a separately frozen protocol."
+  "next_step": "First experimental version complete; preserve the frozen evidence and define a separate protocol before further experiments."
 }

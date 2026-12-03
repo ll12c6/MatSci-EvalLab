@@ -52,13 +52,17 @@ V2 在相同 160 道训练题上增加中间解答步骤，保持训练超参数
 
 512 → 1024 的全部 40 条输出前缀匹配。同为 1024-token 预算时，V2 新增答对 2 题、无回退；配对 bootstrap 95% 区间为 [0, +25] 个百分点。一个收益案例是终答保留了科学计数法指数，另一个是完成单位换算并给出终答。V2 自身的 20% → 40% 包含长度预算变化，不能全部归因为微调；小样本结果也不能作为全量成绩或稳定泛化提升。
 
-证据见 [512-token 结果](docs/validation/matsci_transfer_results_summary.json) 和 [1024-token 结果及前缀审计](docs/validation/matsci_transfer_budget_results_summary.json)。任务 16 的 60 题独立复核已完成，结果见本节开头；与原 20 题诊断分别报告。第一版已完成数据审计、V1/V2 微调、解码修复、预算诊断和独立复核，简历表述与讲解路线见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
+证据见 [512-token 结果](docs/validation/matsci_transfer_results_summary.json) 和 [1024-token 结果及前缀审计](docs/validation/matsci_transfer_budget_results_summary.json)。任务 16 的 60 题独立复核已完成，结果见本节开头；与原 20 题诊断分别报告。第一版已完成数据审计、V1/V2 微调、解码修复、预算诊断和独立复核，评测设计与实验协议见 [项目计划](docs/PROJECT_PLAN_ZH.md)。
 
 ## 在 VS Code 中运行
 
 按 [VS Code 操作指南](docs/VSCODE_QUICKSTART_ZH.md) 准备环境并运行任务；数据、显存和微调参数详见 [训练指南](docs/TRAINING_GUIDE_ZH.md)。
 
 仓库包含代码、自编数据、实验配置、测试和结果摘要。模型权重、下载的原始数据、虚拟环境、缓存和完整运行产物保存在本地，不随 Git 上传。首次克隆需按指南准备这些资源；冻结的实验配置引用已有本地运行路径，重现实验时需要生成相应产物或指定自己的运行路径。结果摘要不能替代模型适配器文件。
+
+## 协作与保护
+
+修改流程与主分支保护要求见 [协作说明](CONTRIBUTING.md)；自动化助手遵循 [项目操作规则](AGENTS.md)。
 
 ## 目录
 
